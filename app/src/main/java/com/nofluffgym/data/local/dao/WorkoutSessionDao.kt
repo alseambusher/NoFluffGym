@@ -1,9 +1,8 @@
 package com.nofluffgym.data.local.dao
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 import com.nofluffgym.data.local.entity.WorkoutSessionEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -27,9 +26,9 @@ interface WorkoutSessionDao {
     @Query("SELECT * FROM workout_sessions WHERE id = :id LIMIT 1")
     suspend fun getById(id: String): WorkoutSessionEntity?
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsert(session: WorkoutSessionEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertAll(sessions: List<WorkoutSessionEntity>)
 }

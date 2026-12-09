@@ -1,9 +1,8 @@
 package com.nofluffgym.data.local.dao
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Upsert
 import com.nofluffgym.data.local.entity.SyncPeerEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -15,6 +14,6 @@ interface SyncPeerDao {
     @Query("SELECT * FROM sync_peers WHERE deviceId = :deviceId LIMIT 1")
     suspend fun getPeer(deviceId: String): SyncPeerEntity?
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsert(peer: SyncPeerEntity)
 }
