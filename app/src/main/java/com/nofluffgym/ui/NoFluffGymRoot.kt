@@ -84,6 +84,7 @@ fun NoFluffGymRoot(
     val muscleFilter by viewModel.muscleFilter.collectAsStateWithLifecycle()
     val selectedSessionId by viewModel.selectedSessionId.collectAsStateWithLifecycle()
     val selectedExerciseId by viewModel.selectedExerciseId.collectAsStateWithLifecycle()
+    val autoOpenLogSheet by viewModel.autoOpenLogSheet.collectAsStateWithLifecycle()
     val progressSummary by viewModel.progressSummary.collectAsStateWithLifecycle()
     val progressMetric by viewModel.progressMetric.collectAsStateWithLifecycle()
     val progressRange by viewModel.progressRange.collectAsStateWithLifecycle()
@@ -100,12 +101,6 @@ fun NoFluffGymRoot(
     LaunchedEffect(Unit) {
         viewModel.messages.collect { msg ->
             snackbarHostState.showSnackbar(msg)
-        }
-    }
-
-    LaunchedEffect(timerState.finishedCounter) {
-        if (timerState.finishedCounter > 0) {
-            snackbarHostState.showSnackbar("Rest timer complete! Ready for your next set.")
         }
     }
 
@@ -172,6 +167,8 @@ fun NoFluffGymRoot(
                 preferences = preferences,
                 isExpanded = isExpanded,
                 openCreateSignal = createExerciseSignal,
+                autoOpenLogSheet = autoOpenLogSheet,
+                onConsumeAutoOpenLogSheet = viewModel::consumeAutoOpenLogSheet,
                 onSearchChange = viewModel::setSearchQuery,
                 onMuscleFilterChange = viewModel::setMuscleFilter,
                 onSelectExercise = viewModel::selectExercise,

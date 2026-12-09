@@ -35,9 +35,10 @@ class RestTimerManagerTest {
             tickIntervalMs = 500L
         )
 
-        manager.start(60, "Bench Press")
+        manager.start(60, "Bench Press", exerciseId = "ex-bench")
         assertTrue(manager.state.value.isActive)
         assertEquals(60, manager.state.value.remainingSeconds)
+        assertEquals("ex-bench", manager.state.value.exerciseId)
 
         // Advance 25 seconds
         fakeElapsed += 25_000L
@@ -64,6 +65,7 @@ class RestTimerManagerTest {
         assertFalse(manager.state.value.isActive)
         assertEquals(0, manager.state.value.remainingSeconds)
         assertEquals(1, manager.state.value.finishedCounter)
+        assertEquals("ex-bench", manager.state.value.exerciseId)
         assertEquals(1, finishedEvents)
     }
 }

@@ -14,6 +14,7 @@ import kotlin.math.ceil
 data class RestTimerState(
     val isActive: Boolean = false,
     val isPaused: Boolean = false,
+    val exerciseId: String = "",
     val exerciseName: String = "",
     val totalSeconds: Int = 0,
     val remainingSeconds: Int = 0,
@@ -52,7 +53,7 @@ class RestTimerManager(
     private var targetEndElapsedMs: Long = 0L
     private var pausedRemainingMs: Long = 0L
 
-    fun start(seconds: Int, exerciseName: String) {
+    fun start(seconds: Int, exerciseName: String, exerciseId: String = "") {
         if (seconds <= 0) return
         tickerJob?.cancel()
         val durationMs = seconds * 1000L
@@ -63,6 +64,7 @@ class RestTimerManager(
         _state.value = _state.value.copy(
             isActive = true,
             isPaused = false,
+            exerciseId = exerciseId,
             exerciseName = exerciseName,
             totalSeconds = seconds,
             remainingSeconds = seconds,

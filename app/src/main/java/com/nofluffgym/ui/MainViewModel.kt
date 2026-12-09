@@ -63,6 +63,9 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
     private val _selectedExerciseId = MutableStateFlow<String?>(null)
     val selectedExerciseId: StateFlow<String?> = _selectedExerciseId.asStateFlow()
 
+    private val _autoOpenLogSheet = MutableStateFlow(false)
+    val autoOpenLogSheet: StateFlow<Boolean> = _autoOpenLogSheet.asStateFlow()
+
     private val _progressExerciseId = MutableStateFlow<String?>(null)
     val progressExerciseId: StateFlow<String?> = _progressExerciseId.asStateFlow()
 
@@ -165,6 +168,29 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
         initialValue = emptyList()
     )
 
+    private var lastHandledTimerFinish = restTimerManager.state.value.finishedCounter
+
+    init {
+        viewModelScope.launch {
+            restTimerManager.state.collect { state ->
+                if (state.finishedCounter > lastHandledTimerFinish) {
+                    lastHandledTimerFinish = state.finishedCounter
+                    if (state.exerciseId.isNotBlank()) {
+                        _selectedExerciseId.value = state.exerciseId
+                        _selectedTab.value = AppTab.EXERCISES
+                        _autoOpenLogSheet.value = true
+                    }
+                    val suffix = state.exerciseName.takeIf { it.isNotBlank() }?.let { " — $it ready!" } ?: ""
+                    _messages.tryEmit("Rest timer complete$suffix")
+                }
+            }
+        }
+    }
+
+    fun consumeAutoOpenLogSheet() {
+        _autoOpenLogSheet.value = false
+    }
+
     fun selectTab(tab: AppTab) {
         _selectedTab.value = tab
     }
@@ -240,7 +266,11 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
                 restTimerSeconds = effectiveTimer
             )
             if (effectiveTimer != null) {
-                restTimerManager.start(effectiveTimer, exercise.name)
+                restTimerManager.start(
+                    seconds = effectiveTimer,
+                    exerciseName = exercise.name,
+                    exerciseId = exercise.id
+                )
             }
             val unit = preferences.value.weightUnit.label
             val wText = if (weight % 1.0 == 0.0) weight.toInt().toString() else weight.toString()

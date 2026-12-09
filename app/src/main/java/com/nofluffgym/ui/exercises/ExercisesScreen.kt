@@ -53,6 +53,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -86,6 +87,8 @@ fun ExercisesScreen(
     preferences: UserPreferences,
     isExpanded: Boolean,
     openCreateSignal: Int,
+    autoOpenLogSheet: Boolean,
+    onConsumeAutoOpenLogSheet: () -> Unit,
     onSearchChange: (String) -> Unit,
     onMuscleFilterChange: (String) -> Unit,
     onSelectExercise: (String?) -> Unit,
@@ -100,6 +103,16 @@ fun ExercisesScreen(
     val selectedItem = allExercises.find { it.exercise.id == selectedExerciseId }
         ?: filteredExercises.firstOrNull()
         ?: allExercises.firstOrNull()
+
+    LaunchedEffect(autoOpenLogSheet, selectedExerciseId) {
+        if (autoOpenLogSheet && selectedExerciseId != null) {
+            showCreateForm = false
+            if (!isExpanded) {
+                showPhoneLogSheet = true
+            }
+            onConsumeAutoOpenLogSheet()
+        }
+    }
 
     val exactMatchExists = searchQuery.trim().let { q ->
         q.isNotEmpty() && allExercises.any { it.exercise.name.equals(q, ignoreCase = true) }
