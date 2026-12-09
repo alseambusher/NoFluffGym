@@ -151,7 +151,7 @@ fun NoFluffGymRoot(
                 weightUnit = preferences.weightUnit,
                 isExpanded = isExpanded,
                 onStartWorkout = { viewModel.startWorkout(navigateToExercises = true) },
-                onAddExerciseClick = { viewModel.selectTab(AppTab.EXERCISES) },
+                onAddExerciseClick = viewModel::openLogExerciseFromSession,
                 onSelectSession = viewModel::selectSession,
                 onDeleteSet = viewModel::deleteSet,
                 onDeleteSession = viewModel::deleteSession,

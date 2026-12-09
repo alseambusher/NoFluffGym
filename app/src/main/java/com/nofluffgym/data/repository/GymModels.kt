@@ -35,6 +35,12 @@ data class GroupedWorkoutSession(
     val isLive: Boolean get() = session.endedAt == null
     val totalSets: Int get() = exerciseGroups.sumOf { it.sets.size }
     val totalVolume: Double get() = exerciseGroups.sumOf { it.totalVolume }
+    val lastLoggedExerciseId: String?
+        get() = exerciseGroups
+            .asSequence()
+            .flatMap { it.sets.asSequence() }
+            .maxByOrNull { it.loggedAt }
+            ?.exerciseId
     val durationMillis: Long
         get() = ((session.endedAt ?: System.currentTimeMillis()) - session.startedAt).coerceAtLeast(0L)
 }

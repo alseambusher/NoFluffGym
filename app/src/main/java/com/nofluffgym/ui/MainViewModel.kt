@@ -191,6 +191,17 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
         _autoOpenLogSheet.value = false
     }
 
+    fun openLogExerciseFromSession() {
+        val lastExerciseId = activeSession.value?.lastLoggedExerciseId
+        if (lastExerciseId != null) {
+            _selectedExerciseId.value = lastExerciseId
+            _autoOpenLogSheet.value = true
+        } else {
+            _autoOpenLogSheet.value = false
+        }
+        _selectedTab.value = AppTab.EXERCISES
+    }
+
     fun selectTab(tab: AppTab) {
         _selectedTab.value = tab
     }

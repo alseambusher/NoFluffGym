@@ -53,8 +53,17 @@ class GymAnalyticsTest {
         assertEquals("Bench Press", completed.exerciseGroups[0].exerciseName)
         assertEquals(2, completed.exerciseGroups[0].sets.size)
         assertEquals("Back Squat", completed.exerciseGroups[1].exerciseName)
+        // Most recently logged set in s1 was l3 (bench at t=1300), even though squat was logged in between
+        assertEquals(bench.id, completed.lastLoggedExerciseId)
         // Volume: 10*135 + 8*155 + 5*225 = 1350 + 1240 + 1125 = 3715
         assertEquals(3715.0, completed.totalVolume, 0.01)
+
+        val emptySession = GymAnalytics.buildGroupedSessions(
+            sessions = listOf(WorkoutSessionEntity("s-empty", startedAt = 10L, endedAt = null, updatedAt = 10L)),
+            logs = emptyList(),
+            exercisesById = mapOf(bench.id to bench)
+        ).first()
+        assertEquals(null, emptySession.lastLoggedExerciseId)
     }
 
     @Test
