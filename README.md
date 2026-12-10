@@ -4,9 +4,10 @@ A fast, offline-first Android gym tracker built with **Kotlin**, **Jetpack Compo
 
 No accounts. No subscriptions. No bloat. Just start a workout, log your sets, time your rest, and watch your progress climb.
 
-## Live Landing Page
+## Live Landing Page & Downloads
 
-[View the UI mockups and interactive prototype](https://alseambusher.github.io/NoFluffGym/).
+- **Landing Page & Interactive Prototype:** [https://alseambusher.github.io/NoFluffGym/](https://alseambusher.github.io/NoFluffGym/)
+- **Releases & APKs:** [GitHub Releases](https://github.com/alseambusher/NoFluffGym/releases) ([Android APK](https://github.com/alseambusher/NoFluffGym/releases/latest/download/NoFluffGym-android.apk) · [Wear OS APK](https://github.com/alseambusher/NoFluffGym/releases/latest/download/NoFluffGym-wear.apk))
 
 GitHub Pages serves the self-contained landing page from `docs/index.html` on the `main` branch (Settings → Pages → Deploy from a branch → `main` / `/docs`). To update the site, edit `docs/index.html` and push to `main`. The `docs/.nojekyll` file keeps the HTML served as-is without Jekyll processing.
 
