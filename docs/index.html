@@ -1,0 +1,2948 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NoFluffGym — Android UI Visuals &amp; Interactive Prototype</title>
+<style>
+  :root {
+    --page-bg: #0b0e14;
+    --page-surface: #131823;
+    --page-border: rgba(255,255,255,0.08);
+    --page-text: #eef2ff;
+    --page-muted: #94a3b8;
+
+    /* Android Material 3 Dark Tokens */
+    --m3-bg: #111318;
+    --m3-surface: #191c22;
+    --m3-surface-hi: #232730;
+    --m3-surface-card: #1d2129;
+    --m3-outline: rgba(255,255,255,0.1);
+    --m3-text: #e6e8ef;
+    --m3-subtext: #9aa1b2;
+    --m3-primary: #6ee7b7;
+    --m3-on-primary: #063827;
+    --m3-primary-container: #134e3a;
+    --m3-on-primary-container: #a7f3d0;
+    --m3-secondary: #93c5fd;
+    --m3-secondary-container: #1e3a5f;
+    --m3-tertiary: #fbbf24;
+    --m3-tertiary-container: #453109;
+    --m3-danger: #fca5a5;
+    --m3-danger-bg: rgba(239,68,68,0.18);
+    --m3-nav-bg: #161920;
+    --m3-pill: rgba(110,231,183,0.16);
+    --phone-frame: #060709;
+    --phone-ring: #2d3444;
+  }
+
+  [data-theme="light"] {
+    --page-bg: #f1f5f9;
+    --page-surface: #ffffff;
+    --page-border: rgba(15,23,42,0.09);
+    --page-text: #0f172a;
+    --page-muted: #475569;
+
+    /* Android Material 3 Light Tokens */
+    --m3-bg: #f7f9fc;
+    --m3-surface: #ffffff;
+    --m3-surface-hi: #eef2f6;
+    --m3-surface-card: #ffffff;
+    --m3-outline: rgba(15,23,42,0.1);
+    --m3-text: #111827;
+    --m3-subtext: #5b6474;
+    --m3-primary: #059669;
+    --m3-on-primary: #ffffff;
+    --m3-primary-container: #d1fae5;
+    --m3-on-primary-container: #065f46;
+    --m3-secondary: #2563eb;
+    --m3-secondary-container: #dbeafe;
+    --m3-tertiary: #d97706;
+    --m3-tertiary-container: #fef3c7;
+    --m3-danger: #dc2626;
+    --m3-danger-bg: rgba(220,38,38,0.12);
+    --m3-nav-bg: #ffffff;
+    --m3-pill: rgba(5,150,105,0.14);
+    --phone-frame: #1e2430;
+    --phone-ring: #94a3b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--page-bg);
+    color: var(--page-text);
+    min-height: 100vh;
+    padding: 24px 20px 56px;
+    line-height: 1.4;
+  }
+
+  /* Page Header */
+  .topbar {
+    max-width: 1460px;
+    margin: 0 auto 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--page-border);
+  }
+  .brand h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand p {
+    font-size: 13px;
+    color: var(--page-muted);
+    margin-top: 4px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--m3-primary-container);
+    color: var(--m3-on-primary-container);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .seg-group {
+    display: inline-flex;
+    background: var(--page-surface);
+    border: 1px solid var(--page-border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--page-muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .seg-btn.active {
+    background: var(--m3-primary);
+    color: var(--m3-on-primary);
+  }
+  .theme-btn {
+    border: 1px solid var(--page-border);
+    background: var(--page-surface);
+    color: var(--page-text);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Gallery Layout */
+  .gallery {
+    max-width: 1460px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    justify-items: center;
+  }
+  .screen-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 344px;
+  }
+  .screen-caption {
+    text-align: center;
+  }
+  .screen-caption .step {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--m3-primary);
+  }
+  .screen-caption h2 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .screen-caption p {
+    font-size: 12px;
+    color: var(--page-muted);
+    margin-top: 2px;
+  }
+
+  /* Android Pixel Phone Frame */
+  .phone {
+    width: 332px;
+    height: 692px;
+    background: var(--phone-frame);
+    border-radius: 40px;
+    padding: 10px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45), inset 0 0 0 1.5px var(--phone-ring);
+    position: relative;
+  }
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--m3-bg);
+    color: var(--m3-text);
+    border-radius: 31px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .status-bar {
+    height: 28px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--m3-subtext);
+    flex-shrink: 0;
+  }
+  .camera-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #050608;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .app-bar {
+    padding: 6px 16px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .app-bar-title {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .icon-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--m3-surface-hi);
+    color: var(--m3-subtext);
+    border: 1px solid var(--m3-outline);
+  }
+  .screen-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    scrollbar-width: none;
+  }
+  .screen-body::-webkit-scrollbar { display: none; }
+
+  /* Active Workout Global Bar */
+  .active-bar {
+    margin: 0 12px 8px;
+    padding: 8px 10px 8px 12px;
+    border-radius: 14px;
+    background: var(--m3-primary-container);
+    color: var(--m3-on-primary-container);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .active-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--m3-primary);
+    box-shadow: 0 0 0 4px rgba(110,231,183,0.25);
+  }
+  .stop-chip {
+    border: none;
+    background: #ef4444;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Buttons & Cards */
+  .cta-start {
+    width: 100%;
+    border: none;
+    background: var(--m3-primary);
+    color: var(--m3-on-primary);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 13px 16px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(16,185,129,0.22);
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--m3-subtext);
+    margin-top: 2px;
+  }
+  .card {
+    background: var(--m3-surface-card);
+    border: 1px solid var(--m3-outline);
+    border-radius: 16px;
+    padding: 12px;
+  }
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .card-meta {
+    font-size: 11px;
+    color: var(--m3-subtext);
+    margin-top: 2px;
+  }
+  .duration-pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--m3-surface-hi);
+    color: var(--m3-text);
+    white-space: nowrap;
+  }
+  .exercise-group {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--m3-outline);
+  }
+  .ex-name {
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+  }
+  .set-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .set-chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: var(--m3-surface-hi);
+    color: var(--m3-text);
+  }
+  .set-chip.new {
+    background: var(--m3-primary-container);
+    color: var(--m3-on-primary-container);
+  }
+
+  /* Rest Timer Card */
+  .timer-card {
+    background: linear-gradient(135deg, var(--m3-secondary-container), var(--m3-surface-card));
+    border: 1px solid rgba(147,197,253,0.3);
+    border-radius: 18px;
+    padding: 12px 14px;
+  }
+  .timer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .timer-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--m3-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .timer-digits {
+    font-size: 28px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    margin: 2px 0 8px;
+  }
+  .progress-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--m3-secondary);
+    transition: width 0.3s linear;
+  }
+  .timer-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .mini-btn {
+    flex: 1;
+    border: 1px solid var(--m3-outline);
+    background: var(--m3-surface);
+    color: var(--m3-text);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* Search & Filter Chips */
+  .search-box {
+    background: var(--m3-surface-hi);
+    border: 1px solid var(--m3-outline);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--m3-subtext);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .search-input {
+    border: none;
+    background: transparent;
+    color: var(--m3-text);
+    font-size: 12px;
+    width: 100%;
+    outline: none;
+  }
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--m3-surface-hi);
+    color: var(--m3-subtext);
+    border: 1px solid var(--m3-outline);
+    cursor: pointer;
+  }
+  .chip.selected {
+    background: var(--m3-primary-container);
+    color: var(--m3-on-primary-container);
+    border-color: transparent;
+  }
+  .ex-row {
+    background: var(--m3-surface-card);
+    border: 1px solid var(--m3-outline);
+    border-radius: 14px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .ex-row:hover { border-color: var(--m3-primary); }
+
+  /* Bottom Sheet Overlay */
+  .sheet-backdrop {
+    position: absolute;
+    inset: 76px 0 0 0;
+    background: rgba(0,0,0,0.48);
+    display: flex;
+    align-items: flex-end;
+    z-index: 10;
+  }
+  .sheet {
+    width: 100%;
+    background: var(--m3-surface);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-top: 1px solid var(--m3-outline);
+    padding: 10px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.35);
+  }
+  .sheet-handle {
+    width: 34px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--m3-outline);
+    margin: 0 auto 2px;
+  }
+  .stepper-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .stepper-box {
+    background: var(--m3-surface-hi);
+    border: 1px solid var(--m3-outline);
+    border-radius: 14px;
+    padding: 9px;
+    text-align: center;
+  }
+  .stepper-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--m3-subtext);
+  }
+  .stepper-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+  .step-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    border: 1px solid var(--m3-outline);
+    background: var(--m3-surface);
+    color: var(--m3-text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .step-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-opt-box {
+    background: var(--m3-surface-hi);
+    border: 1px solid var(--m3-outline);
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .timer-opt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .toggle-pill {
+    width: 36px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--m3-primary);
+    position: relative;
+    cursor: pointer;
+    border: none;
+  }
+  .toggle-pill::after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--m3-on-primary);
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    transition: all 0.15s ease;
+  }
+  .toggle-pill.off {
+    background: var(--m3-outline);
+  }
+  .toggle-pill.off::after {
+    right: 19px;
+    background: var(--m3-subtext);
+  }
+
+  /* Progress Screen */
+  .select-card {
+    background: var(--m3-surface-card);
+    border: 1px solid var(--m3-outline);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .native-select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--m3-text);
+    font-size: 14px;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+  }
+  .native-select option {
+    background: var(--m3-surface);
+    color: var(--m3-text);
+  }
+  .chart-card {
+    background: var(--m3-surface-card);
+    border: 1px solid var(--m3-outline);
+    border-radius: 18px;
+    padding: 12px;
+  }
+  .chart-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .chart-val {
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .delta-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--m3-primary);
+    background: var(--m3-pill);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .pr-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .pr-box {
+    background: var(--m3-surface-card);
+    border: 1px solid var(--m3-outline);
+    border-radius: 14px;
+    padding: 9px 8px;
+    text-align: center;
+  }
+  .pr-box .k {
+    font-size: 10px;
+    color: var(--m3-subtext);
+    font-weight: 600;
+  }
+  .pr-box .v {
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 3px;
+  }
+
+  /* Bottom Navigation Bar */
+  .bottom-nav {
+    height: 60px;
+    background: var(--m3-nav-bg);
+    border-top: 1px solid var(--m3-outline);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    padding: 0 8px 4px;
+    flex-shrink: 0;
+  }
+  .nav-item {
+    border: none;
+    background: transparent;
+    color: var(--m3-subtext);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .nav-icon-wrap {
+    width: 46px;
+    height: 24px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-item.active { color: var(--m3-text); }
+  .nav-item.active .nav-icon-wrap {
+    background: var(--m3-primary-container);
+    color: var(--m3-on-primary-container);
+  }
+
+  /* Interactive Demo View */
+  .interactive-stage {
+    max-width: 980px;
+    margin: 0 auto;
+    display: none;
+    grid-template-columns: 344px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .interactive-stage { grid-template-columns: 1fr; justify-items: center; }
+  }
+  .guide-panel {
+    background: var(--page-surface);
+    border: 1px solid var(--page-border);
+    border-radius: 20px;
+    padding: 22px;
+  }
+  .guide-panel h2 { font-size: 18px; margin-bottom: 10px; }
+  .guide-panel p { font-size: 13px; color: var(--page-muted); margin-bottom: 14px; }
+  .guide-steps { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .guide-steps li {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--m3-bg);
+    border: 1px solid var(--page-border);
+  }
+  .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--m3-primary-container);
+    color: var(--m3-on-primary-container);
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .toast {
+    position: absolute;
+    bottom: 68px;
+    left: 14px;
+    right: 14px;
+    background: #111827;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    z-index: 30;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .toast.show { opacity: 1; }
+  .hidden { display: none !important; }
+  .field-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--m3-subtext);
+    margin-bottom: 5px;
+    display: block;
+  }
+  .field-input {
+    width: 100%;
+    background: var(--m3-surface-hi);
+    border: 1px solid var(--m3-outline);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--m3-text);
+    outline: none;
+  }
+  .field-input:focus { border-color: var(--m3-primary); }
+  .icon-pill.action {
+    background: var(--m3-primary-container);
+    color: var(--m3-on-primary-container);
+    border-color: transparent;
+    cursor: pointer;
+  }
+  .sheet-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 8px;
+  }
+  .cta-secondary {
+    border: 1px solid var(--m3-outline);
+    background: var(--m3-surface-hi);
+    color: var(--m3-text);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 12px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+
+  /* ==================== TABLET LANDSCAPE MODE ==================== */
+  .tablet-stage {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .tablet-frame {
+    width: min(100%, 980px);
+    height: 616px;
+    background: var(--phone-frame);
+    border-radius: 34px;
+    padding: 12px;
+    box-shadow: 0 26px 70px rgba(0,0,0,0.5), inset 0 0 0 1.5px var(--phone-ring);
+    position: relative;
+  }
+  .tablet-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--m3-bg);
+    color: var(--m3-text);
+    border-radius: 23px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .tablet-shell {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 82px 1fr;
+  }
+  .nav-rail {
+    background: var(--m3-nav-bg);
+    border-right: 1px solid var(--m3-outline);
+    padding: 12px 6px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .rail-fab {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    border: none;
+    background: var(--m3-primary);
+    color: var(--m3-on-primary);
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(16,185,129,0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-fab.stopping {
+    background: #ef4444;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(239,68,68,0.28);
+  }
+  .rail-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: 6px;
+  }
+  .tablet-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  .tablet-topbar {
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--m3-outline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .tablet-status-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tablet-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--m3-secondary-container);
+    border: 1px solid rgba(147,197,253,0.35);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .tablet-timer-pill button {
+    border: none;
+    background: rgba(255,255,255,0.12);
+    color: var(--m3-text);
+    border-radius: 999px;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tablet-panes {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 325px 1fr;
+  }
+  .tablet-pane-left {
+    border-right: 1px solid var(--m3-outline);
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scrollbar-width: none;
+  }
+  .tablet-pane-left::-webkit-scrollbar { display: none; }
+  .tablet-pane-right {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scrollbar-width: none;
+  }
+  .tablet-pane-right::-webkit-scrollbar { display: none; }
+  .selectable-card {
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .selectable-card.selected {
+    border-color: var(--m3-primary);
+    background: var(--m3-surface-hi);
+  }
+  .adaptive-note {
+    width: min(100%, 980px);
+    background: var(--page-surface);
+    border: 1px solid var(--page-border);
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    font-size: 12px;
+    color: var(--page-muted);
+  }
+  .adaptive-note strong { color: var(--page-text); display: block; margin-bottom: 2px; font-size: 13px; }
+
+  /* ==================== WEAR OS WATCH MOCKUPS ==================== */
+  .wear-stage {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+  .wear-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+    justify-items: center;
+  }
+  .watch-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .watch-bezel {
+    width: 266px;
+    height: 266px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #272d3a, #0b0d12);
+    padding: 13px;
+    box-shadow: 0 22px 50px rgba(0,0,0,0.58), inset 0 0 0 2px #3b4458;
+    position: relative;
+  }
+  .watch-crown {
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 9px;
+    height: 36px;
+    border-radius: 0 5px 5px 0;
+    background: linear-gradient(180deg, #4b5563, #1f2937);
+    border: 1px solid #64748b;
+  }
+  .watch-side-btn {
+    position: absolute;
+    right: -6px;
+    top: 29%;
+    width: 7px;
+    height: 22px;
+    border-radius: 0 4px 4px 0;
+    background: #334155;
+  }
+  .watch-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #000000;
+    color: #f8fafc;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px 18px;
+    text-align: center;
+  }
+  .watch-clock {
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    letter-spacing: 0.04em;
+  }
+  .watch-pill {
+    width: 100%;
+    background: #171b22;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 999px;
+    padding: 7px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: #f1f5f9;
+  }
+  .watch-pill.primary {
+    background: #6ee7b7;
+    color: #063827;
+    border-color: transparent;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+  .watch-pill.accent {
+    background: #134e3a;
+    color: #a7f3d0;
+    border-color: rgba(110,231,183,0.45);
+  }
+  .watch-pill.danger {
+    background: rgba(239,68,68,0.22);
+    color: #fca5a5;
+    border-color: rgba(239,68,68,0.45);
+    justify-content: center;
+  }
+  .watch-stepper-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #161a22;
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 999px;
+    padding: 4px 6px;
+  }
+  .watch-round-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: #242a36;
+    color: #f8fafc;
+    font-size: 15px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .watch-sync-tag {
+    font-size: 9px;
+    font-weight: 700;
+    color: #6ee7b7;
+    background: rgba(16,185,129,0.15);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <h1>NoFluffGym <span class="badge">Android Material 3 Concept</span></h1>
+    <p>Activity (Start/Stop grouped history) · Exercises &amp; Rest Timer logging · Progress graphs · Tablet &amp; Nearby Sync</p>
+  </div>
+  <div class="controls">
+    <div class="seg-group" role="tablist">
+      <button class="seg-btn active" id="btnGallery" onclick="setView('gallery')">Phone Screens (5)</button>
+      <button class="seg-btn" id="btnInteractive" onclick="setView('interactive')">📱 Interactive Phone</button>
+      <button class="seg-btn" id="btnTablet" onclick="setView('tablet')">📲 Tablet Landscape</button>
+      <button class="seg-btn" id="btnWear" onclick="setView('wear')">⌚ Wear OS Watch</button>
+    </div>
+    <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">☀ Light Mode</button>
+  </div>
+</div>
+
+<!-- ==================== VIEW 1: 4-SCREEN GALLERY ==================== -->
+<div class="gallery" id="galleryView">
+
+  <!-- SCREEN 1: ACTIVITY HISTORY -->
+  <div class="screen-wrap">
+    <div class="screen-caption">
+      <div class="step">Screen 1 · Activity Tab</div>
+      <h2>Start Workout &amp; Grouped History</h2>
+      <p>Every Start → Stop cycle forms a grouped session card</p>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar"><span>5:30</span><span class="camera-dot"></span><span>5G 94%</span></div>
+        <div class="app-bar">
+          <div class="app-bar-title">Activity</div>
+          <div class="icon-pill">lb · ⚙</div>
+        </div>
+        <div class="screen-body">
+          <button class="cta-start" onclick="setView('interactive'); startWorkout();">
+            ▶ Start Workout
+          </button>
+
+          <div class="section-label">Workout History (3 Sessions)</div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Today · 5:30 PM – 6:18 PM</div>
+                <div class="card-meta">3 exercises · 9 sets · 11,240 lb vol</div>
+              </div>
+              <span class="duration-pill">48m</span>
+            </div>
+            <div class="exercise-group">
+              <div class="ex-name"><span>Bench Press</span><span style="color:var(--m3-subtext)">3 sets</span></div>
+              <div class="set-chips">
+                <span class="set-chip">10 × 135 lb</span>
+                <span class="set-chip">8 × 155 lb</span>
+                <span class="set-chip">8 × 160 lb</span>
+              </div>
+            </div>
+            <div class="exercise-group">
+              <div class="ex-name"><span>Incline DB Press</span><span style="color:var(--m3-subtext)">3 sets</span></div>
+              <div class="set-chips">
+                <span class="set-chip">10 × 55 lb</span>
+                <span class="set-chip">10 × 55 lb</span>
+                <span class="set-chip">8 × 60 lb</span>
+              </div>
+            </div>
+            <div class="exercise-group">
+              <div class="ex-name"><span>Cable Fly</span><span style="color:var(--m3-subtext)">3 sets</span></div>
+              <div class="set-chips">
+                <span class="set-chip">12 × 35 lb</span>
+                <span class="set-chip">12 × 35 lb</span>
+                <span class="set-chip">12 × 35 lb</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Dec 6 · 7:15 AM – 8:02 AM</div>
+                <div class="card-meta">Back Squat, RDL, Leg Press · 12 sets</div>
+              </div>
+              <span class="duration-pill">47m</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Dec 4 · 6:00 PM – 6:41 PM</div>
+                <div class="card-meta">Pull-ups, Barbell Row, Curl · 10 sets</div>
+              </div>
+              <span class="duration-pill">41m</span>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <button class="nav-item active"><span class="nav-icon-wrap">📋</span>Activity</button>
+          <button class="nav-item"><span class="nav-icon-wrap">🏋️</span>Exercises</button>
+          <button class="nav-item"><span class="nav-icon-wrap">📈</span>Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: EXERCISES + LOG ENTRY SHEET WITH TIMER -->
+  <div class="screen-wrap">
+    <div class="screen-caption">
+      <div class="step">Screen 2 · Exercises Tab</div>
+      <h2>Pick Exercise &amp; Log with Timer</h2>
+      <p>Add count/weight &amp; optional rest timer in one sheet</p>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar"><span>5:44</span><span class="camera-dot"></span><span>5G 93%</span></div>
+        <div class="active-bar">
+          <div class="active-left"><span class="pulse-dot"></span>Active · 14:22 · 2 sets</div>
+          <button class="stop-chip">■ Stop</button>
+        </div>
+        <div class="app-bar" style="padding-top:2px;">
+          <div class="app-bar-title">Exercises</div>
+          <div class="icon-pill">+ New</div>
+        </div>
+        <div class="screen-body" style="opacity:0.45;">
+          <div class="search-box">🔍 Search exercises…</div>
+          <div class="chip-row">
+            <span class="chip selected">All</span>
+            <span class="chip">Chest</span>
+            <span class="chip">Back</span>
+            <span class="chip">Legs</span>
+          </div>
+          <div class="ex-row"><div><div class="card-title">Bench Press</div><div class="card-meta">Chest</div></div><span>›</span></div>
+          <div class="ex-row"><div><div class="card-title">Back Squat</div><div class="card-meta">Legs</div></div><span>›</span></div>
+        </div>
+
+        <!-- Modal Bottom Sheet -->
+        <div class="sheet-backdrop">
+          <div class="sheet">
+            <div class="sheet-handle"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:16px;font-weight:800;">Bench Press</div>
+                <div style="font-size:11px;color:var(--m3-subtext);">Last session: 8 × 155 lb</div>
+              </div>
+              <span class="duration-pill">Set #3</span>
+            </div>
+
+            <div class="set-chips" style="margin-top:0;">
+              <span class="set-chip">1: 10×135 lb</span>
+              <span class="set-chip">2: 8×155 lb</span>
+            </div>
+
+            <div class="stepper-grid">
+              <div class="stepper-box">
+                <div class="stepper-label">Weight (lb)</div>
+                <div class="stepper-row">
+                  <button class="step-btn">−</button>
+                  <span class="step-val">160</span>
+                  <button class="step-btn">+</button>
+                </div>
+                <div style="font-size:10px;color:var(--m3-subtext);margin-top:4px;">±5 lb · ±2.5 lb</div>
+              </div>
+              <div class="stepper-box">
+                <div class="stepper-label">Count (Reps)</div>
+                <div class="stepper-row">
+                  <button class="step-btn">−</button>
+                  <span class="step-val">8</span>
+                  <button class="step-btn">+</button>
+                </div>
+                <div style="font-size:10px;color:var(--m3-subtext);margin-top:4px;">±1 rep</div>
+              </div>
+            </div>
+
+            <div class="timer-opt-box">
+              <div class="timer-opt-head">
+                <span>⏱ Start Rest Timer</span>
+                <button class="toggle-pill" aria-label="Timer enabled"></button>
+              </div>
+              <div class="chip-row">
+                <span class="chip">30s</span>
+                <span class="chip">60s</span>
+                <span class="chip selected">90s</span>
+                <span class="chip">120s</span>
+                <span class="chip">Custom</span>
+              </div>
+            </div>
+
+            <button class="cta-start">✓ Add Log &amp; Start 1:30 Timer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: ADD NEW EXERCISE SHEET -->
+  <div class="screen-wrap">
+    <div class="screen-caption">
+      <div class="step">Screen 3 · Add New Exercise</div>
+      <h2>Create Custom Exercise</h2>
+      <p>Add any exercise with muscle group &amp; optional default timer</p>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar"><span>5:44</span><span class="camera-dot"></span><span>5G 93%</span></div>
+        <div class="app-bar">
+          <div class="app-bar-title">Exercises</div>
+          <div class="icon-pill action">+ New</div>
+        </div>
+        <div class="screen-body" style="opacity:0.4;">
+          <div class="search-box">🔍 Search exercises…</div>
+          <div class="chip-row">
+            <span class="chip selected">All</span>
+            <span class="chip">Chest</span>
+            <span class="chip">Back</span>
+            <span class="chip">Legs</span>
+          </div>
+          <div class="ex-row"><div><div class="card-title">Bench Press</div><div class="card-meta">Chest</div></div><span>›</span></div>
+          <div class="ex-row"><div><div class="card-title">Back Squat</div><div class="card-meta">Legs</div></div><span>›</span></div>
+        </div>
+
+        <!-- New Exercise Bottom Sheet -->
+        <div class="sheet-backdrop">
+          <div class="sheet">
+            <div class="sheet-handle"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-size:16px;font-weight:800;">New Exercise</div>
+                <div style="font-size:11px;color:var(--m3-subtext);">Saved to your catalog &amp; progress tracker</div>
+              </div>
+              <span class="duration-pill">✕</span>
+            </div>
+
+            <div>
+              <span class="field-label">Exercise Name</span>
+              <div class="field-input">Bulgarian Split Squat</div>
+            </div>
+
+            <div>
+              <span class="field-label">Muscle Group</span>
+              <div class="chip-row">
+                <span class="chip">Chest</span>
+                <span class="chip">Back</span>
+                <span class="chip selected">Legs</span>
+                <span class="chip">Shoulders</span>
+                <span class="chip">Arms</span>
+                <span class="chip">Core</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label">Default Rest Timer (Optional)</span>
+              <div class="chip-row">
+                <span class="chip">Off</span>
+                <span class="chip">30s</span>
+                <span class="chip">60s</span>
+                <span class="chip selected">90s</span>
+                <span class="chip">120s</span>
+              </div>
+            </div>
+
+            <div class="sheet-btn-row">
+              <button class="cta-secondary">Save</button>
+              <button class="cta-start" style="padding:12px;">Save &amp; Log →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: ACTIVE SESSION + RUNNING REST TIMER -->
+  <div class="screen-wrap">
+    <div class="screen-caption">
+      <div class="step">Screen 4 · In-Workout + Timer</div>
+      <h2>Live Session &amp; Rest Countdown</h2>
+      <p>Persistent timer bar + Stop button closes &amp; groups session</p>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar"><span>5:45</span><span class="camera-dot"></span><span>5G 93%</span></div>
+        <div class="active-bar">
+          <div class="active-left"><span class="pulse-dot"></span>Workout · 15:08</div>
+          <button class="stop-chip">■ Stop</button>
+        </div>
+        <div class="app-bar" style="padding-top:2px;">
+          <div class="app-bar-title">Activity</div>
+          <div class="icon-pill">In Progress</div>
+        </div>
+        <div class="screen-body">
+          <div class="timer-card">
+            <div class="timer-top">
+              <span class="timer-label">⏱ Rest Timer · Bench Press</span>
+              <span style="font-size:11px;color:var(--m3-subtext);">of 01:30</span>
+            </div>
+            <div class="timer-digits">01:12</div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 80%;"></div>
+            </div>
+            <div class="timer-actions">
+              <button class="mini-btn">+15s</button>
+              <button class="mini-btn">⏸ Pause</button>
+              <button class="mini-btn">Skip ✕</button>
+            </div>
+          </div>
+
+          <div class="card" style="border-color: rgba(110,231,183,0.4);">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Current Session · Started 5:30 PM</div>
+                <div class="card-meta">1 exercise · 3 sets · 3,870 lb vol</div>
+              </div>
+              <span class="duration-pill" style="background:var(--m3-primary-container);color:var(--m3-on-primary-container);">Live</span>
+            </div>
+            <div class="exercise-group">
+              <div class="ex-name"><span>Bench Press</span><span style="color:var(--m3-primary)">3 sets</span></div>
+              <div class="set-chips">
+                <span class="set-chip">10 × 135 lb</span>
+                <span class="set-chip">8 × 155 lb</span>
+                <span class="set-chip new">8 × 160 lb · New</span>
+              </div>
+            </div>
+            <button class="mini-btn" style="width:100%;margin-top:10px;padding:8px;color:var(--m3-primary);border-color:var(--m3-primary-container);">
+              + Log Another Exercise
+            </button>
+          </div>
+
+          <div class="section-label">Previous Sessions</div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Dec 6 · 7:15 AM – 8:02 AM</div>
+                <div class="card-meta">3 exercises · 12 sets · 14,620 lb</div>
+              </div>
+              <span class="duration-pill">47m</span>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <button class="nav-item active"><span class="nav-icon-wrap">📋</span>Activity</button>
+          <button class="nav-item"><span class="nav-icon-wrap">🏋️</span>Exercises</button>
+          <button class="nav-item"><span class="nav-icon-wrap">📈</span>Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: PROGRESS GRAPH -->
+  <div class="screen-wrap">
+    <div class="screen-caption">
+      <div class="step">Screen 5 · Progress Tab</div>
+      <h2>Exercise Selector &amp; Progress Graph</h2>
+      <p>Track Max Weight, Est. 1RM, Volume, or Max Reps over time</p>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="status-bar"><span>6:20</span><span class="camera-dot"></span><span>5G 91%</span></div>
+        <div class="app-bar">
+          <div class="app-bar-title">Progress</div>
+          <div class="icon-pill">3M ▾</div>
+        </div>
+        <div class="screen-body">
+          <div class="select-card">
+            <div>
+              <div style="font-size:10px;color:var(--m3-subtext);font-weight:700;text-transform:uppercase;">Selected Exercise</div>
+              <div style="font-size:14px;font-weight:800;margin-top:1px;">Bench Press</div>
+            </div>
+            <span style="font-size:12px;color:var(--m3-subtext);">9 sessions ▾</span>
+          </div>
+
+          <div class="chip-row">
+            <span class="chip selected">Max Weight</span>
+            <span class="chip">Est. 1RM</span>
+            <span class="chip">Volume</span>
+            <span class="chip">Reps</span>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <div style="font-size:11px;color:var(--m3-subtext);font-weight:600;">Latest Max Weight</div>
+                <div class="chart-val">160 lb</div>
+              </div>
+              <span class="delta-pill">▲ +25 lb (+18.5%)</span>
+            </div>
+
+            <!-- Crisp SVG Chart -->
+            <svg viewBox="0 0 280 158" width="100%" height="158" aria-label="Bench Press Progress Graph">
+              <defs>
+                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <!-- Gridlines & Y labels -->
+              <g stroke="rgba(148,163,184,0.18)" stroke-dasharray="3,3" stroke-width="1">
+                <line x1="34" y1="22" x2="268" y2="22" />
+                <line x1="34" y1="56" x2="268" y2="56" />
+                <line x1="34" y1="90" x2="268" y2="90" />
+                <line x1="34" y1="124" x2="268" y2="124" />
+              </g>
+              <g fill="#94a3b8" font-size="9" font-weight="600">
+                <text x="4" y="25">170</text>
+                <text x="4" y="59">155</text>
+                <text x="4" y="93">140</text>
+                <text x="4" y="127">125</text>
+              </g>
+              <!-- Area -->
+              <path d="M40,104 L76,96 L112,90 L148,79 L184,68 L220,56 L258,44 L258,124 L40,124 Z" fill="url(#areaGrad)" />
+              <!-- Line -->
+              <polyline fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+                points="40,104 76,96 112,90 148,79 184,68 220,56 258,44" />
+              <!-- Points -->
+              <g fill="#10b981" stroke="#111318" stroke-width="2">
+                <circle cx="40" cy="104" r="3.8" />
+                <circle cx="76" cy="96" r="3.8" />
+                <circle cx="112" cy="90" r="3.8" />
+                <circle cx="148" cy="79" r="3.8" />
+                <circle cx="184" cy="68" r="3.8" />
+                <circle cx="220" cy="56" r="3.8" />
+                <circle cx="258" cy="44" r="5" fill="#6ee7b7" />
+              </g>
+              <!-- Tooltip Callout -->
+              <rect x="170" y="12" width="96" height="24" rx="7" fill="#134e3a" />
+              <text x="218" y="27" text-anchor="middle" fill="#a7f3d0" font-size="9.5" font-weight="700">Dec 8 · 8×160 lb</text>
+              <!-- X labels -->
+              <g fill="#94a3b8" font-size="9" font-weight="600" text-anchor="middle">
+                <text x="40" y="144">Oct 14</text>
+                <text x="112" y="144">Nov 2</text>
+                <text x="184" y="144">Nov 21</text>
+                <text x="254" y="144">Dec 8</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="pr-grid">
+            <div class="pr-box"><div class="k">PR Weight</div><div class="v">160 lb</div></div>
+            <div class="pr-box"><div class="k">Est. 1RM</div><div class="v">203 lb</div></div>
+            <div class="pr-box"><div class="k">Best Vol</div><div class="v">3,870 lb</div></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:6px;">Recent Sessions</div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;padding:4px 0;border-bottom:1px solid var(--m3-outline);">
+              <span>Dec 8</span><span style="color:var(--m3-subtext)">10×135, 8×155, 8×160</span><strong>160 lb</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;padding:4px 0;">
+              <span>Dec 1</span><span style="color:var(--m3-subtext)">10×135, 8×150, 8×155</span><strong>155 lb</strong>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <button class="nav-item"><span class="nav-icon-wrap">📋</span>Activity</button>
+          <button class="nav-item"><span class="nav-icon-wrap">🏋️</span>Exercises</button>
+          <button class="nav-item active"><span class="nav-icon-wrap">📈</span>Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 2: INTERACTIVE PROTOTYPE ==================== -->
+<div class="interactive-stage" id="interactiveView">
+  <div class="phone">
+    <div class="phone-screen" id="protoScreen">
+      <div class="status-bar"><span id="protoClock">5:50</span><span class="camera-dot"></span><span>5G 92%</span></div>
+
+      <!-- Persistent Active Workout Bar -->
+      <div class="active-bar hidden" id="protoActiveBar">
+        <div class="active-left"><span class="pulse-dot"></span><span id="protoWorkoutElapsed">Active · 00:00</span></div>
+        <button class="stop-chip" onclick="stopWorkout()">■ Stop</button>
+      </div>
+
+      <!-- Header -->
+      <div class="app-bar">
+        <div class="app-bar-title" id="protoTitle">Activity</div>
+        <div class="icon-pill" id="protoRightPill">lb</div>
+      </div>
+
+      <!-- Persistent Rest Timer (when running) -->
+      <div style="padding:0 14px 8px;" class="hidden" id="protoTimerWrap">
+        <div class="timer-card" style="padding:10px 12px;">
+          <div class="timer-top">
+            <span class="timer-label" id="protoTimerLabel">⏱ Rest Timer</span>
+            <span style="font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;" id="protoTimerDigits">01:30</span>
+          </div>
+          <div class="progress-track" style="margin:6px 0 8px;">
+            <div class="progress-fill" id="protoTimerFill" style="width:100%;"></div>
+          </div>
+          <div class="timer-actions">
+            <button class="mini-btn" onclick="addTimerSeconds(15)">+15s</button>
+            <button class="mini-btn" id="protoPauseBtn" onclick="togglePauseTimer()">⏸ Pause</button>
+            <button class="mini-btn" onclick="cancelTimer()">Skip ✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="screen-body" id="protoBody"></div>
+
+      <!-- Bottom Sheet for Logging -->
+      <div class="sheet-backdrop hidden" id="protoSheetBackdrop" onclick="if(event.target===this) closeLogSheet()">
+        <div class="sheet">
+          <div class="sheet-handle"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:16px;font-weight:800;" id="sheetExName">Bench Press</div>
+              <div style="font-size:11px;color:var(--m3-subtext);" id="sheetExSub">Add set to active workout</div>
+            </div>
+            <button class="mini-btn" style="flex:0;padding:4px 9px;" onclick="closeLogSheet()">✕</button>
+          </div>
+
+          <div class="stepper-grid">
+            <div class="stepper-box">
+              <div class="stepper-label">Weight (lb)</div>
+              <div class="stepper-row">
+                <button class="step-btn" onclick="adjustWeight(-5)">−</button>
+                <span class="step-val" id="sheetWeight">160</span>
+                <button class="step-btn" onclick="adjustWeight(5)">+</button>
+              </div>
+            </div>
+            <div class="stepper-box">
+              <div class="stepper-label">Count (Reps)</div>
+              <div class="stepper-row">
+                <button class="step-btn" onclick="adjustReps(-1)">−</button>
+                <span class="step-val" id="sheetReps">8</span>
+                <button class="step-btn" onclick="adjustReps(1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="timer-opt-box">
+            <div class="timer-opt-head">
+              <span>⏱ Start Rest Timer</span>
+              <button class="toggle-pill" id="sheetTimerToggle" onclick="toggleSheetTimer()"></button>
+            </div>
+            <div class="chip-row" id="sheetTimerChips"></div>
+          </div>
+
+          <button class="cta-start" id="sheetSubmitBtn" onclick="submitLogEntry()">✓ Add Log</button>
+        </div>
+      </div>
+
+      <!-- Bottom Sheet for Creating a New Exercise -->
+      <div class="sheet-backdrop hidden" id="protoNewExBackdrop" onclick="if(event.target===this) closeNewExerciseSheet()">
+        <div class="sheet">
+          <div class="sheet-handle"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:16px;font-weight:800;">New Exercise</div>
+              <div style="font-size:11px;color:var(--m3-subtext);">Add to your exercise catalog</div>
+            </div>
+            <button class="mini-btn" style="flex:0;padding:4px 9px;" onclick="closeNewExerciseSheet()">✕</button>
+          </div>
+
+          <div>
+            <label class="field-label" for="newExNameInput">Exercise Name</label>
+            <input id="newExNameInput" class="field-input" placeholder="e.g. Bulgarian Split Squat" onkeydown="if(event.key==='Enter') saveNewExercise(false)" />
+          </div>
+
+          <div>
+            <span class="field-label">Muscle Group</span>
+            <div class="chip-row" id="newExMuscleChips"></div>
+          </div>
+
+          <div>
+            <span class="field-label">Default Rest Timer</span>
+            <div class="chip-row" id="newExTimerChips"></div>
+          </div>
+
+          <div class="sheet-btn-row">
+            <button class="cta-secondary" onclick="saveNewExercise(false)">Save</button>
+            <button class="cta-start" style="padding:12px;" onclick="saveNewExercise(true)">Save &amp; Log →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="protoToast"></div>
+
+      <!-- Bottom Nav -->
+      <div class="bottom-nav">
+        <button class="nav-item active" id="nav-activity" onclick="switchTab('activity')"><span class="nav-icon-wrap">📋</span>Activity</button>
+        <button class="nav-item" id="nav-exercises" onclick="switchTab('exercises')"><span class="nav-icon-wrap">🏋️</span>Exercises</button>
+        <button class="nav-item" id="nav-progress" onclick="switchTab('progress')"><span class="nav-icon-wrap">📈</span>Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-panel">
+    <h2>Try the SimpleGym Flow Live</h2>
+    <p>This clickable Android prototype simulates the exact workflow from the plan:</p>
+    <ol class="guide-steps">
+      <li><span class="step-num">1</span><div>Tap <strong>▶ Start Workout</strong> on the Activity tab — it starts a live session and opens <strong>Exercises</strong>.</div></li>
+      <li><span class="step-num">2</span><div>On <strong>Exercises</strong>, pick an existing exercise — or tap <strong>+ New</strong> to create your own custom exercise (with muscle group &amp; default rest timer).</div></li>
+      <li><span class="step-num">3</span><div>Watch the <strong>live rest countdown</strong> run across tabs while your sets accumulate under the active workout.</div></li>
+      <li><span class="step-num">4</span><div>Tap <strong>■ Stop</strong> in the top bar — the completed workout is saved as a brand-new grouped card in <strong>Activity</strong>.</div></li>
+      <li><span class="step-num">5</span><div>Open <strong>Progress</strong>, pick an exercise, and switch between <strong>Max Weight</strong>, <strong>Est. 1RM</strong>, and <strong>Volume</strong> — your newly logged sets appear on the graph!</div></li>
+    </ol>
+  </div>
+</div>
+
+<!-- ==================== VIEW 3: INTERACTIVE TABLET LANDSCAPE ==================== -->
+<div class="tablet-stage" id="tabletView">
+  <div class="tablet-frame">
+    <div class="tablet-screen">
+      <div class="status-bar" style="padding:0 22px;">
+        <span>5:50 · Dec 8</span>
+        <span class="camera-dot"></span>
+        <span>Wi-Fi · 94%</span>
+      </div>
+      <div class="tablet-shell">
+        <!-- Material 3 NavigationRail -->
+        <aside class="nav-rail">
+          <button class="rail-fab" id="tabletRailFab" title="Start / Stop Workout" onclick="state.activeSession ? stopWorkout() : startWorkout()">▶</button>
+          <div class="rail-nav-list">
+            <button class="nav-item active" id="tnav-activity" onclick="switchTab('activity')"><span class="nav-icon-wrap">📋</span>Activity</button>
+            <button class="nav-item" id="tnav-exercises" onclick="switchTab('exercises')"><span class="nav-icon-wrap">🏋️</span>Exercises</button>
+            <button class="nav-item" id="tnav-progress" onclick="switchTab('progress')"><span class="nav-icon-wrap">📈</span>Progress</button>
+          </div>
+          <div style="margin-top:auto;" class="icon-pill">lb</div>
+        </aside>
+
+        <!-- Main Tablet Area -->
+        <div class="tablet-main">
+          <div class="tablet-topbar">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="app-bar-title" id="tabletTitle">Activity</div>
+              <span class="badge" style="font-size:10px;">Expanded · Two-Pane</span>
+            </div>
+            <div class="tablet-status-pills">
+              <div class="tablet-timer-pill hidden" id="tabletTimerPill">
+                <span id="tabletTimerText">⏱ 01:30</span>
+                <button onclick="addTimerSeconds(15)">+15s</button>
+                <button id="tabletPauseBtn" onclick="togglePauseTimer()">⏸</button>
+                <button onclick="cancelTimer()">✕</button>
+              </div>
+              <div class="active-bar hidden" id="tabletActivePill" style="margin:0;padding:5px 8px 5px 12px;border-radius:999px;">
+                <div class="active-left" style="font-size:11px;"><span class="pulse-dot"></span><span id="tabletWorkoutElapsed">Active · 00:00</span></div>
+                <button class="stop-chip" onclick="stopWorkout()">■ Stop</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tablet-panes">
+            <div class="tablet-pane-left" id="tabletLeft"></div>
+            <div class="tablet-pane-right" id="tabletRight"></div>
+          </div>
+        </div>
+      </div>
+      <div class="toast" id="tabletToast" style="left:auto;right:20px;bottom:18px;max-width:340px;"></div>
+    </div>
+  </div>
+
+  <div class="adaptive-note">
+    <div><strong>NavigationRail (Material 3 Adaptive)</strong>Replaces the bottom bar on landscape tablets, keeping Start/Stop and all 3 tabs within thumb reach on the left edge.</div>
+    <div><strong>Side-by-Side Exercise Logging</strong>No modal bottom sheets blocking your list — pick or create an exercise on the left while logging sets &amp; rest timer on the right.</div>
+    <div><strong>Shared Live State Across Form Factors</strong>Try logging a set or adding an exercise here, then switch to <em>Interactive Phone</em> — both share the same live workout &amp; history state.</div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 4: WEAR OS WATCH MOCKUPS ==================== -->
+<div class="wear-stage" id="wearView">
+  <div class="wear-grid">
+
+    <!-- WATCH 1: HOME / ACTIVE SESSION -->
+    <div class="watch-wrap">
+      <div class="screen-caption">
+        <div class="step">Wear OS 1 · Home</div>
+        <h2>Start / Live Workout</h2>
+        <p>One-tap Start, Log Next, Stop &amp; Phone Sync</p>
+      </div>
+      <div class="watch-bezel" id="wearMock1">
+        <div class="watch-side-btn"></div>
+        <div class="watch-crown"></div>
+        <div class="watch-screen">
+          <div class="watch-clock">5:45</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;">
+            <span class="watch-sync-tag">● Phone Synced</span>
+            <div style="font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;color:#6ee7b7;line-height:1.1;">15:08</div>
+            <div style="font-size:10px;color:#94a3b8;font-weight:600;">Active · 3 sets logged</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;width:100%;">
+            <div class="watch-pill primary">▶ Log Bench Press</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <div class="watch-pill" style="justify-content:center;font-size:10px;padding:7px 6px;">🏋️ List</div>
+              <div class="watch-pill danger" style="font-size:10px;padding:7px 6px;">■ Stop</div>
+            </div>
+          </div>
+          <div style="font-size:9px;color:#64748b;font-weight:700;">NOFLUFFGYM</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WATCH 2: EXERCISES LIST -->
+    <div class="watch-wrap">
+      <div class="screen-caption">
+        <div class="step">Wear OS 2 · Exercises</div>
+        <h2>Rotary Exercise Picker</h2>
+        <p>Last session exercise pinned + synced catalog</p>
+      </div>
+      <div class="watch-bezel" id="wearMock2">
+        <div class="watch-side-btn"></div>
+        <div class="watch-crown"></div>
+        <div class="watch-screen" style="padding:14px 18px 16px;">
+          <div class="watch-clock">5:45</div>
+          <div style="font-size:11px;font-weight:800;color:#6ee7b7;">Exercises</div>
+          <div style="display:flex;flex-direction:column;gap:6px;width:100%;">
+            <div class="watch-pill accent">
+              <div style="text-align:left;">
+                <div>★ Bench Press</div>
+                <div style="font-size:9px;opacity:0.8;">Last: 8 × 160 lb</div>
+              </div>
+              <span>›</span>
+            </div>
+            <div class="watch-pill">
+              <div style="text-align:left;">
+                <div>Back Squat</div>
+                <div style="font-size:9px;color:#94a3b8;">Legs · 5 × 225 lb</div>
+              </div>
+              <span style="color:#6ee7b7;">›</span>
+            </div>
+            <div class="watch-pill">
+              <div style="text-align:left;">
+                <div>Deadlift</div>
+                <div style="font-size:9px;color:#94a3b8;">Back · 5 × 275 lb</div>
+              </div>
+              <span style="color:#6ee7b7;">›</span>
+            </div>
+          </div>
+          <div style="font-size:9px;color:#64748b;">15 exercises · Rotate crown</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WATCH 3: QUICK LOG SET -->
+    <div class="watch-wrap">
+      <div class="screen-caption">
+        <div class="step">Wear OS 3 · Log Set</div>
+        <h2>Quick Steppers &amp; Timer</h2>
+        <p>Glanceable ±5 lb / ±1 rep + rest preset</p>
+      </div>
+      <div class="watch-bezel" id="wearMock3">
+        <div class="watch-side-btn"></div>
+        <div class="watch-crown"></div>
+        <div class="watch-screen" style="padding:12px 18px 20px;">
+          <div class="watch-clock">5:45</div>
+          <div>
+            <div style="font-size:12px;font-weight:800;">Bench Press</div>
+            <div style="font-size:9px;color:#94a3b8;">Set #3 · Last 8×155</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;width:96%;">
+            <div class="watch-stepper-row">
+              <span class="watch-round-btn">−</span>
+              <div><span style="font-size:15px;font-weight:800;">160</span> <span style="font-size:9px;color:#94a3b8;">lb</span></div>
+              <span class="watch-round-btn">+</span>
+            </div>
+            <div class="watch-stepper-row">
+              <span class="watch-round-btn">−</span>
+              <div><span style="font-size:15px;font-weight:800;">8</span> <span style="font-size:9px;color:#94a3b8;">reps</span></div>
+              <span class="watch-round-btn">+</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:5px;width:78%;">
+            <div class="watch-pill" style="flex:0.85;justify-content:center;padding:6px 4px;font-size:10px;color:#93c5fd;">⏱ 90s</div>
+            <div class="watch-pill primary" style="flex:1.25;padding:6px 6px;font-size:10.5px;">✓ Log Set</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WATCH 4: RADIAL REST TIMER -->
+    <div class="watch-wrap">
+      <div class="screen-caption">
+        <div class="step">Wear OS 4 · Rest Timer</div>
+        <h2>Circular Rest Ring</h2>
+        <p>Wrist haptic buzz + auto-reopens exercise</p>
+      </div>
+      <div class="watch-bezel" id="wearMock4">
+        <div class="watch-side-btn"></div>
+        <div class="watch-crown"></div>
+        <div class="watch-screen" style="padding:14px 20px;">
+          <!-- Full-circle SVG Progress Arc -->
+          <svg viewBox="0 0 240 240" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+            <circle cx="120" cy="120" r="113" fill="none" stroke="rgba(147,197,253,0.18)" stroke-width="7" />
+            <circle cx="120" cy="120" r="113" fill="none" stroke="#6ee7b7" stroke-width="7"
+              stroke-linecap="round" stroke-dasharray="710" stroke-dashoffset="142"
+              transform="rotate(-90 120 120)" />
+          </svg>
+          <div class="watch-clock" style="z-index:1;">5:46</div>
+          <div style="z-index:1;">
+            <div style="font-size:10px;font-weight:700;color:#93c5fd;text-transform:uppercase;">Rest · Bench Press</div>
+            <div style="font-size:38px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:2px;">01:12</div>
+            <div style="font-size:9px;color:#94a3b8;margin-top:2px;">Next: Set #4 · Auto-opens</div>
+          </div>
+          <div style="display:flex;gap:8px;width:84%;z-index:1;">
+            <div class="watch-pill" style="justify-content:center;padding:7px 8px;font-size:11px;">+15s</div>
+            <div class="watch-pill danger" style="padding:7px 8px;font-size:11px;">Skip</div>
+          </div>
+          <div style="height:4px;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="adaptive-note">
+    <div><strong>Standalone + Companion (Wear OS 3+)</strong>Stores workouts locally in Room on the watch so you can leave your phone in your locker, then syncs seamlessly via Wearable Data Layer when back in range.</div>
+    <div><strong>OLED-Black Round Compose UI</strong>Uses Wear Compose <code>ScalingLazyColumn</code>, curved <code>TimeText</code>, rotary crown scrolling, and full-perimeter circular timer progress ring.</div>
+    <div><strong>Wrist Haptics &amp; Auto-Reopen</strong>Double-buzz haptic alert when rest hits <code>00:00</code> and automatically reopens the previous exercise pre-filled with your last weight &amp; reps.</div>
+  </div>
+</div>
+
+<script>
+  const state = {
+    viewMode: 'gallery',
+    tab: 'activity',
+    activeSession: null,
+    workoutElapsedSec: 0,
+    workoutInterval: null,
+    search: '',
+    muscleFilter: 'All',
+    tabletSelectedSessionId: 1,
+    tabletSelectedExId: 'bench',
+    tabletCreatingEx: false,
+    tabletNewExDraftName: '',
+    exercises: [
+      { id: 'bench', name: 'Bench Press', muscle: 'Chest', lastWeight: 160, lastReps: 8 },
+      { id: 'squat', name: 'Back Squat', muscle: 'Legs', lastWeight: 225, lastReps: 5 },
+      { id: 'deadlift', name: 'Deadlift', muscle: 'Back', lastWeight: 275, lastReps: 5 },
+      { id: 'ohp', name: 'Overhead Press', muscle: 'Shoulders', lastWeight: 95, lastReps: 8 },
+      { id: 'pullup', name: 'Pull-ups', muscle: 'Back', lastWeight: 0, lastReps: 10 },
+      { id: 'curl', name: 'Dumbbell Curl', muscle: 'Arms', lastWeight: 35, lastReps: 12 }
+    ],
+    sessions: [
+      {
+        id: 1,
+        dateLabel: 'Dec 6',
+        timeLabel: '7:15 AM – 8:02 AM',
+        durationLabel: '47m',
+        logs: [
+          { exId: 'squat', weight: 185, reps: 8 },
+          { exId: 'squat', weight: 205, reps: 6 },
+          { exId: 'squat', weight: 225, reps: 5 },
+          { exId: 'bench', weight: 135, reps: 10 },
+          { exId: 'bench', weight: 155, reps: 8 }
+        ]
+      },
+      {
+        id: 2,
+        dateLabel: 'Dec 2',
+        timeLabel: '6:00 PM – 6:41 PM',
+        durationLabel: '41m',
+        logs: [
+          { exId: 'bench', weight: 135, reps: 10 },
+          { exId: 'bench', weight: 150, reps: 8 },
+          { exId: 'deadlift', weight: 255, reps: 5 },
+          { exId: 'deadlift', weight: 275, reps: 5 }
+        ]
+      },
+      {
+        id: 3,
+        dateLabel: 'Nov 25',
+        timeLabel: '5:40 PM – 6:22 PM',
+        durationLabel: '42m',
+        logs: [
+          { exId: 'bench', weight: 135, reps: 10 },
+          { exId: 'bench', weight: 145, reps: 8 },
+          { exId: 'squat', weight: 195, reps: 6 },
+          { exId: 'squat', weight: 215, reps: 5 }
+        ]
+      },
+      {
+        id: 4,
+        dateLabel: 'Nov 18',
+        timeLabel: '5:20 PM – 6:05 PM',
+        durationLabel: '45m',
+        logs: [
+          { exId: 'bench', weight: 135, reps: 8 },
+          { exId: 'bench', weight: 140, reps: 8 },
+          { exId: 'squat', weight: 185, reps: 6 },
+          { exId: 'squat', weight: 205, reps: 5 },
+          { exId: 'deadlift', weight: 245, reps: 5 }
+        ]
+      }
+    ],
+    // Log Sheet State
+    sheetExId: null,
+    sheetWeight: 160,
+    sheetReps: 8,
+    sheetTimerEnabled: true,
+    sheetTimerSec: 90,
+    // New Exercise Sheet State
+    newExMuscle: 'Chest',
+    newExTimerSec: 90,
+    // Active Rest Timer
+    timerTotalSec: 0,
+    timerRemainSec: 0,
+    timerPaused: false,
+    timerExName: '',
+    timerInterval: null,
+    // Progress Screen
+    selectedProgressEx: 'bench',
+    selectedMetric: 'maxWeight'
+  };
+
+  function setView(mode) {
+    state.viewMode = mode;
+    document.getElementById('galleryView').style.display = mode === 'gallery' ? 'grid' : 'none';
+    document.getElementById('interactiveView').style.display = mode === 'interactive' ? 'grid' : 'none';
+    document.getElementById('tabletView').style.display = mode === 'tablet' ? 'flex' : 'none';
+    document.getElementById('wearView').style.display = mode === 'wear' ? 'flex' : 'none';
+    document.getElementById('btnGallery').classList.toggle('active', mode === 'gallery');
+    document.getElementById('btnInteractive').classList.toggle('active', mode === 'interactive');
+    document.getElementById('btnTablet').classList.toggle('active', mode === 'tablet');
+    document.getElementById('btnWear').classList.toggle('active', mode === 'wear');
+    if (mode === 'interactive') renderProto();
+    if (mode === 'tablet') renderTablet();
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('themeToggle').textContent = isDark ? '🌙 Dark Mode' : '☀ Light Mode';
+  }
+
+  function showToast(msg) {
+    ['protoToast', 'tabletToast'].forEach(id => {
+      const t = document.getElementById(id);
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.remove('show'), 2200);
+    });
+  }
+
+  function fmtMMSS(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  }
+
+  function exById(id) { return state.exercises.find(e => e.id === id); }
+
+  function startWorkout() {
+    if (state.activeSession) return;
+    state.activeSession = {
+      id: Date.now(),
+      dateLabel: 'Today',
+      timeLabel: 'Started just now',
+      logs: []
+    };
+    state.tabletSelectedSessionId = 'live';
+    state.workoutElapsedSec = 0;
+    clearInterval(state.workoutInterval);
+    state.workoutInterval = setInterval(() => {
+      state.workoutElapsedSec++;
+      updateActiveBar();
+    }, 1000);
+    updateActiveBar();
+    switchTab('exercises');
+    showToast('Workout started! Pick an exercise to log.');
+  }
+
+  function stopWorkout() {
+    if (!state.activeSession) return;
+    clearInterval(state.workoutInterval);
+    const s = state.activeSession;
+    state.activeSession = null;
+    if (s.logs.length > 0) {
+      s.durationLabel = Math.max(1, Math.round(state.workoutElapsedSec / 60)) + 'm';
+      s.timeLabel = 'Just completed';
+      state.sessions.unshift(s);
+      state.tabletSelectedSessionId = s.id;
+      showToast(`Saved session (${s.logs.length} sets) to Activity!`);
+    } else {
+      state.tabletSelectedSessionId = state.sessions[0]?.id ?? null;
+      showToast('Empty session discarded.');
+    }
+    cancelTimer();
+    updateActiveBar();
+    switchTab('activity');
+  }
+
+  function updateActiveBar() {
+    const bar = document.getElementById('protoActiveBar');
+    const tBar = document.getElementById('tabletActivePill');
+    const fab = document.getElementById('tabletRailFab');
+    if (state.activeSession) {
+      const count = state.activeSession.logs.length;
+      const text = `Active · ${fmtMMSS(state.workoutElapsedSec)} · ${count} set${count === 1 ? '' : 's'}`;
+      bar.classList.remove('hidden');
+      document.getElementById('protoWorkoutElapsed').textContent = text;
+      tBar.classList.remove('hidden');
+      document.getElementById('tabletWorkoutElapsed').textContent = text;
+      fab.textContent = '■';
+      fab.classList.add('stopping');
+    } else {
+      bar.classList.add('hidden');
+      tBar.classList.add('hidden');
+      fab.textContent = '▶';
+      fab.classList.remove('stopping');
+    }
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    ['activity', 'exercises', 'progress'].forEach(t => {
+      document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+      document.getElementById('tnav-' + t).classList.toggle('active', t === tab);
+    });
+    const titles = { activity: 'Activity', exercises: 'Exercises', progress: 'Progress' };
+    document.getElementById('protoTitle').textContent = titles[tab];
+    document.getElementById('tabletTitle').textContent = titles[tab];
+    const pill = document.getElementById('protoRightPill');
+    if (tab === 'exercises') {
+      pill.textContent = '+ New';
+      pill.classList.add('action');
+      pill.onclick = () => openNewExerciseSheet();
+    } else {
+      pill.textContent = 'lb';
+      pill.classList.remove('action');
+      pill.onclick = null;
+    }
+    renderProto();
+    renderTablet();
+  }
+
+  function groupLogsByExercise(logs) {
+    const map = new Map();
+    for (const l of logs) {
+      if (!map.has(l.exId)) map.set(l.exId, []);
+      map.get(l.exId).push(l);
+    }
+    return Array.from(map.entries());
+  }
+
+  function renderSessionCard(s, isLive) {
+    const grouped = groupLogsByExercise(s.logs);
+    const totalVol = s.logs.reduce((acc, l) => acc + l.reps * l.weight, 0);
+    return `
+      <div class="card" style="${isLive ? 'border-color:rgba(110,231,183,0.45);' : ''}">
+        <div class="card-header">
+          <div>
+            <div class="card-title">${isLive ? 'Current Session' : s.dateLabel + ' · ' + s.timeLabel}</div>
+            <div class="card-meta">${grouped.length} exercise${grouped.length===1?'':'s'} · ${s.logs.length} sets · ${totalVol.toLocaleString()} lb vol</div>
+          </div>
+          <span class="duration-pill" style="${isLive ? 'background:var(--m3-primary-container);color:var(--m3-on-primary-container);' : ''}">
+            ${isLive ? 'Live' : s.durationLabel}
+          </span>
+        </div>
+        ${grouped.length === 0 ? `<div style="font-size:11px;color:var(--m3-subtext);margin-top:8px;">No sets logged yet. Go to Exercises to add your first set.</div>` :
+          grouped.map(([exId, sets]) => `
+            <div class="exercise-group">
+              <div class="ex-name"><span>${exById(exId)?.name || exId}</span><span style="color:var(--m3-subtext)">${sets.length} set${sets.length===1?'':'s'}</span></div>
+              <div class="set-chips">
+                ${sets.map(st => `<span class="set-chip ${isLive ? 'new' : ''}">${st.reps} × ${st.weight} lb</span>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+        ${isLive ? `<button class="mini-btn" style="width:100%;margin-top:10px;padding:8px;color:var(--m3-primary);" onclick="switchTab('exercises')">+ Add Exercise Set</button>` : ''}
+      </div>
+    `;
+  }
+
+  function renderProto() {
+    const body = document.getElementById('protoBody');
+    if (state.tab === 'activity') {
+      body.innerHTML = `
+        ${state.activeSession
+          ? renderSessionCard(state.activeSession, true)
+          : `<button class="cta-start" onclick="startWorkout()">▶ Start Workout</button>`}
+        <div class="section-label">Workout History (${state.sessions.length} Sessions)</div>
+        ${state.sessions.map(s => renderSessionCard(s, false)).join('')}
+      `;
+    } else if (state.tab === 'exercises') {
+      const muscles = ['All', 'Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core'];
+      const query = state.search.trim();
+      const filtered = state.exercises.filter(e =>
+        (state.muscleFilter === 'All' || e.muscle === state.muscleFilter) &&
+        e.name.toLowerCase().includes(query.toLowerCase())
+      );
+      const exactMatch = query && state.exercises.some(e => e.name.toLowerCase() === query.toLowerCase());
+      body.innerHTML = `
+        <div class="search-box">🔍 <input id="protoSearchInput" class="search-input" placeholder="Search or add exercise…" value="${state.search.replace(/"/g, '&quot;')}" oninput="onSearchInput(this)" /></div>
+        <div class="chip-row">
+          ${muscles.map(m => `<span class="chip ${state.muscleFilter===m?'selected':''}" onclick="state.muscleFilter='${m}';renderProto()">${m}</span>`).join('')}
+        </div>
+        ${filtered.map(e => `
+          <div class="ex-row" onclick="openLogSheet('${e.id}')">
+            <div>
+              <div class="card-title">${e.name}</div>
+              <div class="card-meta">${e.muscle}${e.lastReps ? ` · Last: ${e.lastReps} × ${e.lastWeight} lb` : ' · New exercise'}</div>
+            </div>
+            <span style="color:var(--m3-primary);font-weight:800;font-size:12px;">+ Log</span>
+          </div>
+        `).join('')}
+        ${query && !exactMatch ? `
+          <button class="cta-start" style="padding:11px 14px;font-size:13px;" onclick="openNewExerciseSheet('${query.replace(/'/g, "\\'")}')">+ Create "${query}"</button>
+        ` : `
+          <button class="mini-btn" style="width:100%;padding:10px;color:var(--m3-primary);border-color:var(--m3-primary-container);" onclick="openNewExerciseSheet()">+ Add New Exercise</button>
+        `}
+      `;
+    } else {
+      renderProgressTab(body);
+    }
+  }
+
+  function onSearchInput(el) {
+    const pos = el.selectionStart;
+    state.search = el.value;
+    renderProto();
+    const next = document.getElementById('protoSearchInput');
+    if (next) {
+      next.focus();
+      next.setSelectionRange(pos, pos);
+    }
+  }
+
+  /* Log Sheet Logic */
+  function openLogSheet(exId) {
+    const ex = exById(exId);
+    state.sheetExId = exId;
+    state.sheetWeight = ex.lastWeight ?? 25;
+    state.sheetReps = ex.lastReps || 10;
+    if (typeof ex.defaultRestSec === 'number') {
+      state.sheetTimerEnabled = ex.defaultRestSec > 0;
+      if (ex.defaultRestSec > 0) state.sheetTimerSec = ex.defaultRestSec;
+    }
+    document.getElementById('sheetExName').textContent = ex.name;
+    document.getElementById('sheetExSub').textContent = state.activeSession
+      ? 'Logging to active workout session'
+      : 'No active session — will auto-start on save';
+    updateSheetUI();
+    document.getElementById('protoSheetBackdrop').classList.remove('hidden');
+  }
+
+  /* New Exercise Sheet Logic */
+  function openNewExerciseSheet(prefillName = '') {
+    closeLogSheet();
+    const input = document.getElementById('newExNameInput');
+    input.value = prefillName;
+    state.newExMuscle = state.muscleFilter !== 'All' ? state.muscleFilter : 'Chest';
+    state.newExTimerSec = 90;
+    renderNewExSheet();
+    document.getElementById('protoNewExBackdrop').classList.remove('hidden');
+    setTimeout(() => input.focus(), 50);
+  }
+
+  function closeNewExerciseSheet() {
+    document.getElementById('protoNewExBackdrop').classList.add('hidden');
+  }
+
+  function renderNewExSheet() {
+    const muscles = ['Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core'];
+    document.getElementById('newExMuscleChips').innerHTML = muscles.map(m => `
+      <span class="chip ${state.newExMuscle===m?'selected':''}" onclick="state.newExMuscle='${m}';renderNewExSheet()">${m}</span>
+    `).join('');
+    const timers = [0, 30, 60, 90, 120];
+    document.getElementById('newExTimerChips').innerHTML = timers.map(sec => `
+      <span class="chip ${state.newExTimerSec===sec?'selected':''}" onclick="state.newExTimerSec=${sec};renderNewExSheet()">${sec===0?'Off':sec+'s'}</span>
+    `).join('');
+  }
+
+  function saveNewExercise(andLog) {
+    const input = document.getElementById('newExNameInput');
+    const name = input.value.trim();
+    if (!name) {
+      showToast('Enter an exercise name first.');
+      input.focus();
+      return;
+    }
+    const dup = state.exercises.find(e => e.name.toLowerCase() === name.toLowerCase());
+    if (dup) {
+      showToast(`"${dup.name}" already exists!`);
+      return;
+    }
+    const newEx = {
+      id: 'ex_' + Date.now(),
+      name,
+      muscle: state.newExMuscle,
+      lastWeight: 25,
+      lastReps: 0,
+      defaultRestSec: state.newExTimerSec
+    };
+    state.exercises.unshift(newEx);
+    state.search = '';
+    state.muscleFilter = 'All';
+    closeNewExerciseSheet();
+    renderProto();
+    showToast(`Added "${name}" to Exercises!`);
+    if (andLog) {
+      openLogSheet(newEx.id);
+    }
+  }
+
+  function closeLogSheet() {
+    document.getElementById('protoSheetBackdrop').classList.add('hidden');
+  }
+
+  function adjustWeight(delta) {
+    state.sheetWeight = Math.max(0, state.sheetWeight + delta);
+    updateSheetUI();
+  }
+  function adjustReps(delta) {
+    state.sheetReps = Math.max(1, state.sheetReps + delta);
+    updateSheetUI();
+  }
+  function toggleSheetTimer() {
+    state.sheetTimerEnabled = !state.sheetTimerEnabled;
+    updateSheetUI();
+  }
+  function selectTimerPreset(sec) {
+    state.sheetTimerSec = sec;
+    state.sheetTimerEnabled = true;
+    updateSheetUI();
+  }
+  function updateSheetUI() {
+    document.getElementById('sheetWeight').textContent = state.sheetWeight;
+    document.getElementById('sheetReps').textContent = state.sheetReps;
+    document.getElementById('sheetTimerToggle').classList.toggle('off', !state.sheetTimerEnabled);
+    const presets = [30, 60, 90, 120];
+    document.getElementById('sheetTimerChips').innerHTML = presets.map(sec => `
+      <span class="chip ${state.sheetTimerEnabled && state.sheetTimerSec===sec ? 'selected' : ''}" onclick="selectTimerPreset(${sec})">${sec}s</span>
+    `).join('');
+    document.getElementById('sheetSubmitBtn').textContent = state.sheetTimerEnabled
+      ? `✓ Add Log & Start ${fmtMMSS(state.sheetTimerSec)} Timer`
+      : '✓ Add Log';
+  }
+
+  function submitLogEntry() {
+    if (!state.activeSession) {
+      startWorkout();
+    }
+    const ex = exById(state.sheetExId);
+    ex.lastWeight = state.sheetWeight;
+    ex.lastReps = state.sheetReps;
+    state.activeSession.logs.push({
+      exId: ex.id,
+      weight: state.sheetWeight,
+      reps: state.sheetReps
+    });
+    updateActiveBar();
+    closeLogSheet();
+    if (state.sheetTimerEnabled) {
+      startRestTimer(state.sheetTimerSec, ex.name);
+    }
+    showToast(`Logged ${ex.name}: ${state.sheetReps} × ${state.sheetWeight} lb`);
+    renderProto();
+    renderTablet();
+  }
+
+  /* Rest Timer Logic */
+  function startRestTimer(seconds, exName) {
+    clearInterval(state.timerInterval);
+    state.timerTotalSec = seconds;
+    state.timerRemainSec = seconds;
+    state.timerPaused = false;
+    state.timerExName = exName;
+    document.getElementById('protoTimerWrap').classList.remove('hidden');
+    document.getElementById('protoTimerLabel').textContent = `⏱ Rest · ${exName}`;
+    document.getElementById('tabletTimerPill').classList.remove('hidden');
+    document.getElementById('tabletPauseBtn').textContent = '⏸';
+    renderTimer();
+    state.timerInterval = setInterval(() => {
+      if (state.timerPaused) return;
+      state.timerRemainSec--;
+      if (state.timerRemainSec <= 0) {
+        cancelTimer();
+        showToast(`🔔 Rest finished for ${exName}!`);
+      } else {
+        renderTimer();
+      }
+    }, 1000);
+  }
+  function addTimerSeconds(delta) {
+    state.timerRemainSec += delta;
+    state.timerTotalSec = Math.max(state.timerTotalSec, state.timerRemainSec);
+    renderTimer();
+  }
+  function togglePauseTimer() {
+    state.timerPaused = !state.timerPaused;
+    document.getElementById('protoPauseBtn').textContent = state.timerPaused ? '▶ Resume' : '⏸ Pause';
+    document.getElementById('tabletPauseBtn').textContent = state.timerPaused ? '▶' : '⏸';
+  }
+  function cancelTimer() {
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+    document.getElementById('protoTimerWrap').classList.add('hidden');
+    document.getElementById('tabletTimerPill').classList.add('hidden');
+  }
+  function renderTimer() {
+    const formatted = fmtMMSS(state.timerRemainSec);
+    document.getElementById('protoTimerDigits').textContent = formatted;
+    document.getElementById('tabletTimerText').textContent = `⏱ ${state.timerExName} · ${formatted}`;
+    const pct = Math.max(0, Math.min(100, (state.timerRemainSec / Math.max(1, state.timerTotalSec)) * 100));
+    document.getElementById('protoTimerFill').style.width = pct + '%';
+  }
+
+  /* Progress Tab Logic */
+  function renderProgressTab(body) {
+    const allSessions = [...(state.activeSession && state.activeSession.logs.length ? [state.activeSession] : []), ...state.sessions].reverse();
+    const points = [];
+    for (const s of allSessions) {
+      const sets = s.logs.filter(l => l.exId === state.selectedProgressEx);
+      if (sets.length === 0) continue;
+      const maxWeight = Math.max(...sets.map(x => x.weight));
+      const est1rm = Math.round(Math.max(...sets.map(x => x.weight * (1 + x.reps / 30))));
+      const volume = sets.reduce((a, x) => a + x.weight * x.reps, 0);
+      const maxReps = Math.max(...sets.map(x => x.reps));
+      points.push({ label: s.dateLabel, maxWeight, est1rm, volume, maxReps, sets });
+    }
+
+    const metricMeta = {
+      maxWeight: { label: 'Max Weight', unit: 'lb' },
+      est1rm: { label: 'Est. 1RM', unit: 'lb' },
+      volume: { label: 'Session Volume', unit: 'lb' },
+      maxReps: { label: 'Max Reps', unit: 'reps' }
+    };
+    const m = metricMeta[state.selectedMetric];
+    const vals = points.map(p => p[state.selectedMetric]);
+    const latest = vals.length ? vals[vals.length - 1] : 0;
+    const first = vals.length ? vals[0] : 0;
+    const diff = latest - first;
+    const prWeight = points.length ? Math.max(...points.map(p => p.maxWeight)) : 0;
+    const pr1rm = points.length ? Math.max(...points.map(p => p.est1rm)) : 0;
+    const prVol = points.length ? Math.max(...points.map(p => p.volume)) : 0;
+
+    let svgMarkup = `<div style="padding:36px 8px;text-align:center;font-size:12px;color:var(--m3-subtext);">No logs yet for this exercise. Log a set in the Exercises tab to chart your progress!</div>`;
+    if (points.length > 0) {
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const pad = Math.max(5, Math.round((maxV - minV) * 0.25));
+      const lo = Math.max(0, minV - pad);
+      const hi = maxV + pad;
+      const coords = points.map((p, idx) => {
+        const x = points.length === 1 ? 150 : 38 + (idx / (points.length - 1)) * 218;
+        const y = 120 - ((p[state.selectedMetric] - lo) / Math.max(1, hi - lo)) * 96;
+        return { x: Math.round(x), y: Math.round(y), p };
+      });
+      const poly = coords.map(c => `${c.x},${c.y}`).join(' ');
+      const area = coords.length > 1
+        ? `M${coords[0].x},${coords[0].y} ` + coords.slice(1).map(c => `L${c.x},${c.y}`).join(' ') + ` L${coords[coords.length-1].x},122 L${coords[0].x},122 Z`
+        : '';
+      const lastC = coords[coords.length - 1];
+      svgMarkup = `
+        <svg viewBox="0 0 280 152" width="100%" height="152">
+          <defs>
+            <linearGradient id="pGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(148,163,184,0.18)" stroke-dasharray="3,3" stroke-width="1">
+            <line x1="34" y1="24" x2="266" y2="24" />
+            <line x1="34" y1="72" x2="266" y2="72" />
+            <line x1="34" y1="120" x2="266" y2="120" />
+          </g>
+          <g fill="#94a3b8" font-size="9" font-weight="600">
+            <text x="2" y="27">${hi}</text>
+            <text x="2" y="75">${Math.round((hi+lo)/2)}</text>
+            <text x="2" y="123">${lo}</text>
+          </g>
+          ${area ? `<path d="${area}" fill="url(#pGrad)" />` : ''}
+          ${coords.length > 1 ? `<polyline fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />` : ''}
+          ${coords.map((c, i) => `
+            <circle cx="${c.x}" cy="${c.y}" r="${i===coords.length-1?5:3.8}" fill="${i===coords.length-1?'#6ee7b7':'#10b981'}" stroke="#111318" stroke-width="2" />
+          `).join('')}
+          <rect x="${Math.min(176, Math.max(36, lastC.x - 45))}" y="${Math.max(4, lastC.y - 30)}" width="92" height="21" rx="6" fill="#134e3a" />
+          <text x="${Math.min(222, Math.max(82, lastC.x + 1))}" y="${Math.max(18, lastC.y - 16)}" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="700">${lastC.p.label} · ${latest} ${m.unit}</text>
+          <g fill="#94a3b8" font-size="9" font-weight="600" text-anchor="middle">
+            ${coords.map(c => `<text x="${c.x}" y="142">${c.p.label}</text>`).join('')}
+          </g>
+        </svg>
+      `;
+    }
+
+    body.innerHTML = `
+      <div class="select-card">
+        <div style="width:100%;">
+          <div style="font-size:10px;color:var(--m3-subtext);font-weight:700;text-transform:uppercase;margin-bottom:2px;">Select Exercise</div>
+          <select class="native-select" onchange="state.selectedProgressEx=this.value;renderProto()">
+            ${state.exercises.map(e => `<option value="${e.id}" ${e.id===state.selectedProgressEx?'selected':''}>${e.name} (${e.muscle})</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="chip-row">
+        ${Object.entries(metricMeta).map(([k, v]) => `
+          <span class="chip ${state.selectedMetric===k?'selected':''}" onclick="state.selectedMetric='${k}';renderProto()">${v.label}</span>
+        `).join('')}
+      </div>
+      <div class="chart-card">
+        <div class="chart-head">
+          <div>
+            <div style="font-size:11px;color:var(--m3-subtext);font-weight:600;">Latest ${m.label}</div>
+            <div class="chart-val">${latest.toLocaleString()} ${m.unit}</div>
+          </div>
+          ${points.length > 1 ? `<span class="delta-pill">${diff >= 0 ? '▲ +' : '▼ '}${diff.toLocaleString()} ${m.unit}</span>` : ''}
+        </div>
+        ${svgMarkup}
+      </div>
+      <div class="pr-grid">
+        <div class="pr-box"><div class="k">PR Weight</div><div class="v">${prWeight} lb</div></div>
+        <div class="pr-box"><div class="k">Est. 1RM</div><div class="v">${pr1rm} lb</div></div>
+        <div class="pr-box"><div class="k">Best Vol</div><div class="v">${prVol.toLocaleString()}</div></div>
+      </div>
+    `;
+  }
+
+  /* ==================== TABLET LANDSCAPE TWO-PANE RENDERER ==================== */
+  function selectTabletExercise(exId) {
+    state.tabletCreatingEx = false;
+    state.tabletSelectedExId = exId;
+    const ex = exById(exId);
+    if (ex) {
+      state.sheetExId = ex.id;
+      state.sheetWeight = ex.lastWeight ?? 25;
+      state.sheetReps = ex.lastReps || 10;
+      if (typeof ex.defaultRestSec === 'number') {
+        state.sheetTimerEnabled = ex.defaultRestSec > 0;
+        if (ex.defaultRestSec > 0) state.sheetTimerSec = ex.defaultRestSec;
+      }
+    }
+    renderTablet();
+  }
+
+  function openTabletNewExercise(prefill = '') {
+    state.tabletCreatingEx = true;
+    state.tabletNewExDraftName = prefill;
+    state.newExMuscle = state.muscleFilter !== 'All' ? state.muscleFilter : 'Chest';
+    state.newExTimerSec = 90;
+    renderTablet();
+    setTimeout(() => document.getElementById('tabletNewExInput')?.focus(), 40);
+  }
+
+  function saveTabletNewExercise(andLog) {
+    const input = document.getElementById('tabletNewExInput');
+    const name = (input ? input.value : state.tabletNewExDraftName).trim();
+    if (!name) {
+      showToast('Enter an exercise name first.');
+      input?.focus();
+      return;
+    }
+    const dup = state.exercises.find(e => e.name.toLowerCase() === name.toLowerCase());
+    if (dup) {
+      showToast(`"${dup.name}" already exists!`);
+      return;
+    }
+    const newEx = {
+      id: 'ex_' + Date.now(),
+      name,
+      muscle: state.newExMuscle,
+      lastWeight: 25,
+      lastReps: 0,
+      defaultRestSec: state.newExTimerSec
+    };
+    state.exercises.unshift(newEx);
+    state.search = '';
+    state.muscleFilter = 'All';
+    state.tabletCreatingEx = false;
+    selectTabletExercise(newEx.id);
+    showToast(`Added "${name}" to Exercises!`);
+    renderProto();
+  }
+
+  function onTabletSearchInput(el) {
+    const pos = el.selectionStart;
+    state.search = el.value;
+    renderTablet();
+    const next = document.getElementById('tabletSearchInput');
+    if (next) {
+      next.focus();
+      next.setSelectionRange(pos, pos);
+    }
+  }
+
+  function tabletAdjustWeight(delta) {
+    state.sheetWeight = Math.max(0, state.sheetWeight + delta);
+    renderTablet();
+  }
+  function tabletAdjustReps(delta) {
+    state.sheetReps = Math.max(1, state.sheetReps + delta);
+    renderTablet();
+  }
+  function tabletToggleTimer() {
+    state.sheetTimerEnabled = !state.sheetTimerEnabled;
+    renderTablet();
+  }
+  function tabletSelectTimer(sec) {
+    state.sheetTimerSec = sec;
+    state.sheetTimerEnabled = true;
+    renderTablet();
+  }
+  function tabletSubmitLog() {
+    state.sheetExId = state.tabletSelectedExId;
+    submitLogEntry();
+  }
+
+  function getExercisePoints(exId) {
+    const allSessions = [...(state.activeSession && state.activeSession.logs.length ? [state.activeSession] : []), ...state.sessions].reverse();
+    const pts = [];
+    for (const s of allSessions) {
+      const sets = s.logs.filter(l => l.exId === exId);
+      if (!sets.length) continue;
+      pts.push({
+        label: s.dateLabel,
+        maxWeight: Math.max(...sets.map(x => x.weight)),
+        est1rm: Math.round(Math.max(...sets.map(x => x.weight * (1 + x.reps / 30)))),
+        volume: sets.reduce((a, x) => a + x.weight * x.reps, 0),
+        maxReps: Math.max(...sets.map(x => x.reps)),
+        sets
+      });
+    }
+    return pts;
+  }
+
+  function renderTablet() {
+    const left = document.getElementById('tabletLeft');
+    const right = document.getElementById('tabletRight');
+    if (!left || !right) return;
+
+    if (state.tab === 'activity') {
+      const liveSelected = state.activeSession && state.tabletSelectedSessionId === 'live';
+      const selectedSession = liveSelected
+        ? state.activeSession
+        : (state.sessions.find(s => s.id === state.tabletSelectedSessionId) || state.sessions[0]);
+
+      left.innerHTML = `
+        ${state.activeSession ? `
+          <div class="card selectable-card ${liveSelected ? 'selected' : ''}" onclick="state.tabletSelectedSessionId='live';renderTablet()">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Current Live Session</div>
+                <div class="card-meta">${state.activeSession.logs.length} sets logged · ${fmtMMSS(state.workoutElapsedSec)}</div>
+              </div>
+              <span class="duration-pill" style="background:var(--m3-primary-container);color:var(--m3-on-primary-container);">Live</span>
+            </div>
+          </div>
+        ` : `<button class="cta-start" onclick="startWorkout()">▶ Start Workout</button>`}
+        <div class="section-label">Grouped Sessions (${state.sessions.length})</div>
+        ${state.sessions.map(s => {
+          const grouped = groupLogsByExercise(s.logs);
+          const isSel = !liveSelected && selectedSession && selectedSession.id === s.id;
+          return `
+            <div class="card selectable-card ${isSel ? 'selected' : ''}" onclick="state.tabletSelectedSessionId=${s.id};renderTablet()">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">${s.dateLabel} · ${s.timeLabel}</div>
+                  <div class="card-meta">${grouped.length} exercises · ${s.logs.length} sets</div>
+                </div>
+                <span class="duration-pill">${s.durationLabel}</span>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+
+      if (selectedSession) {
+        const grouped = groupLogsByExercise(selectedSession.logs);
+        const totalVol = selectedSession.logs.reduce((a, l) => a + l.reps * l.weight, 0);
+        right.innerHTML = `
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <div>
+              <div class="section-label">${liveSelected ? 'Active Workout' : 'Completed Session'}</div>
+              <h3 style="font-size:20px;font-weight:800;margin-top:2px;">${liveSelected ? 'Current Session' : selectedSession.dateLabel + ' · ' + selectedSession.timeLabel}</h3>
+            </div>
+            ${liveSelected
+              ? `<button class="cta-start" style="width:auto;padding:9px 14px;font-size:12px;" onclick="switchTab('exercises')">+ Log Exercise</button>`
+              : `<span class="duration-pill" style="font-size:12px;padding:6px 12px;">${selectedSession.durationLabel}</span>`}
+          </div>
+          <div class="pr-grid">
+            <div class="pr-box"><div class="k">Exercises</div><div class="v">${grouped.length}</div></div>
+            <div class="pr-box"><div class="k">Total Sets</div><div class="v">${selectedSession.logs.length}</div></div>
+            <div class="pr-box"><div class="k">Total Volume</div><div class="v">${totalVol.toLocaleString()} lb</div></div>
+          </div>
+          ${grouped.length === 0
+            ? `<div class="card" style="text-align:center;padding:28px;color:var(--m3-subtext);font-size:13px;">No sets logged yet. Switch to <strong>Exercises</strong> to log your first set.</div>`
+            : grouped.map(([exId, sets]) => `
+              <div class="card">
+                <div class="ex-name" style="font-size:14px;">
+                  <span>${exById(exId)?.name || exId}</span>
+                  <span style="color:var(--m3-subtext);font-size:12px;">${sets.length} set${sets.length===1?'':'s'}</span>
+                </div>
+                <div class="set-chips" style="margin-top:8px;">
+                  ${sets.map((st, idx) => `<span class="set-chip ${liveSelected ? 'new' : ''}">Set ${idx+1}: ${st.reps} × ${st.weight} lb</span>`).join('')}
+                </div>
+              </div>
+            `).join('')}
+        `;
+      }
+    } else if (state.tab === 'exercises') {
+      const muscles = ['All', 'Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core'];
+      const query = state.search.trim();
+      const filtered = state.exercises.filter(e =>
+        (state.muscleFilter === 'All' || e.muscle === state.muscleFilter) &&
+        e.name.toLowerCase().includes(query.toLowerCase())
+      );
+      const exactMatch = query && state.exercises.some(e => e.name.toLowerCase() === query.toLowerCase());
+
+      left.innerHTML = `
+        <div style="display:flex;gap:8px;">
+          <div class="search-box" style="flex:1;">🔍 <input id="tabletSearchInput" class="search-input" placeholder="Search exercises…" value="${state.search.replace(/"/g, '&quot;')}" oninput="onTabletSearchInput(this)" /></div>
+          <button class="icon-pill action" style="padding:0 12px;border-radius:12px;" onclick="openTabletNewExercise()">+ New</button>
+        </div>
+        <div class="chip-row">
+          ${muscles.map(m => `<span class="chip ${state.muscleFilter===m?'selected':''}" onclick="state.muscleFilter='${m}';renderTablet()">${m}</span>`).join('')}
+        </div>
+        ${filtered.map(e => `
+          <div class="ex-row selectable-card ${!state.tabletCreatingEx && state.tabletSelectedExId===e.id ? 'selected' : ''}" onclick="selectTabletExercise('${e.id}')">
+            <div>
+              <div class="card-title">${e.name}</div>
+              <div class="card-meta">${e.muscle}${e.lastReps ? ` · Last: ${e.lastReps} × ${e.lastWeight} lb` : ' · New exercise'}</div>
+            </div>
+            <span style="color:var(--m3-primary);font-weight:800;">›</span>
+          </div>
+        `).join('')}
+        ${query && !exactMatch ? `<button class="cta-start" style="padding:10px;font-size:12px;" onclick="openTabletNewExercise('${query.replace(/'/g, "\\'")}')">+ Create "${query}"</button>` : ''}
+      `;
+
+      if (state.tabletCreatingEx) {
+        const mList = ['Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core'];
+        const tList = [0, 30, 60, 90, 120];
+        right.innerHTML = `
+          <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="section-label" style="margin:0;">Create Custom Exercise</div>
+                <h3 style="font-size:18px;font-weight:800;margin-top:2px;">New Exercise</h3>
+              </div>
+              <button class="mini-btn" style="flex:0;padding:5px 11px;" onclick="state.tabletCreatingEx=false;renderTablet()">Cancel</button>
+            </div>
+            <div>
+              <label class="field-label" for="tabletNewExInput">Exercise Name</label>
+              <input id="tabletNewExInput" class="field-input" placeholder="e.g. Bulgarian Split Squat" value="${state.tabletNewExDraftName.replace(/"/g, '&quot;')}" oninput="state.tabletNewExDraftName=this.value" onkeydown="if(event.key==='Enter') saveTabletNewExercise(true)" />
+            </div>
+            <div>
+              <span class="field-label">Muscle Group</span>
+              <div class="chip-row">
+                ${mList.map(m => `<span class="chip ${state.newExMuscle===m?'selected':''}" onclick="state.newExMuscle='${m}';renderTablet()">${m}</span>`).join('')}
+              </div>
+            </div>
+            <div>
+              <span class="field-label">Default Rest Timer</span>
+              <div class="chip-row">
+                ${tList.map(sec => `<span class="chip ${state.newExTimerSec===sec?'selected':''}" onclick="state.newExTimerSec=${sec};renderTablet()">${sec===0?'Off':sec+'s'}</span>`).join('')}
+              </div>
+            </div>
+            <div class="sheet-btn-row">
+              <button class="cta-secondary" onclick="saveTabletNewExercise(false)">Save Exercise</button>
+              <button class="cta-start" style="padding:12px;" onclick="saveTabletNewExercise(true)">Save &amp; Log Set →</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const ex = exById(state.tabletSelectedExId) || state.exercises[0];
+        if (state.sheetExId !== ex.id) {
+          state.sheetExId = ex.id;
+          state.sheetWeight = ex.lastWeight ?? 25;
+          state.sheetReps = ex.lastReps || 10;
+        }
+        const todaySets = state.activeSession ? state.activeSession.logs.filter(l => l.exId === ex.id) : [];
+        const presets = [30, 60, 90, 120];
+        right.innerHTML = `
+          <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <div class="section-label" style="margin:0;">${ex.muscle} · Inline Log Panel</div>
+                <h3 style="font-size:20px;font-weight:800;margin-top:2px;">${ex.name}</h3>
+                <div style="font-size:12px;color:var(--m3-subtext);margin-top:2px;">
+                  ${state.activeSession ? `Active session · Set #${todaySets.length + 1}` : 'Will auto-start a workout session when you add a log'}
+                </div>
+              </div>
+              <span class="duration-pill">${ex.lastReps ? `Last: ${ex.lastReps}×${ex.lastWeight} lb` : 'First time'}</span>
+            </div>
+
+            ${todaySets.length ? `
+              <div>
+                <span class="field-label">Logged This Session</span>
+                <div class="set-chips">${todaySets.map((s,i) => `<span class="set-chip new">Set ${i+1}: ${s.reps} × ${s.weight} lb</span>`).join('')}</div>
+              </div>
+            ` : ''}
+
+            <div class="stepper-grid">
+              <div class="stepper-box" style="padding:12px;">
+                <div class="stepper-label">Weight (lb)</div>
+                <div class="stepper-row">
+                  <button class="step-btn" onclick="tabletAdjustWeight(-5)">−</button>
+                  <span class="step-val" style="font-size:22px;">${state.sheetWeight}</span>
+                  <button class="step-btn" onclick="tabletAdjustWeight(5)">+</button>
+                </div>
+              </div>
+              <div class="stepper-box" style="padding:12px;">
+                <div class="stepper-label">Count (Reps)</div>
+                <div class="stepper-row">
+                  <button class="step-btn" onclick="tabletAdjustReps(-1)">−</button>
+                  <span class="step-val" style="font-size:22px;">${state.sheetReps}</span>
+                  <button class="step-btn" onclick="tabletAdjustReps(1)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="timer-opt-box">
+              <div class="timer-opt-head">
+                <span>⏱ Start Rest Timer After Logging</span>
+                <button class="toggle-pill ${state.sheetTimerEnabled ? '' : 'off'}" onclick="tabletToggleTimer()"></button>
+              </div>
+              <div class="chip-row">
+                ${presets.map(sec => `<span class="chip ${state.sheetTimerEnabled && state.sheetTimerSec===sec ? 'selected' : ''}" onclick="tabletSelectTimer(${sec})">${sec}s</span>`).join('')}
+              </div>
+            </div>
+
+            <button class="cta-start" onclick="tabletSubmitLog()">
+              ${state.sheetTimerEnabled ? `✓ Add Log &amp; Start ${fmtMMSS(state.sheetTimerSec)} Timer` : '✓ Add Log'}
+            </button>
+          </div>
+        `;
+      }
+    } else {
+      // Progress Two-Pane
+      left.innerHTML = `
+        <div class="section-label">Select Exercise</div>
+        ${state.exercises.map(e => {
+          const pts = getExercisePoints(e.id);
+          const pr = pts.length ? Math.max(...pts.map(p => p.maxWeight)) : null;
+          return `
+            <div class="ex-row selectable-card ${state.selectedProgressEx===e.id ? 'selected' : ''}" onclick="state.selectedProgressEx='${e.id}';renderTablet()">
+              <div>
+                <div class="card-title">${e.name}</div>
+                <div class="card-meta">${e.muscle} · ${pts.length} session${pts.length===1?'':'s'}</div>
+              </div>
+              <span class="duration-pill">${pr !== null ? pr + ' lb' : '—'}</span>
+            </div>
+          `;
+        }).join('')}
+      `;
+
+      const ex = exById(state.selectedProgressEx) || state.exercises[0];
+      const points = getExercisePoints(ex.id);
+      const metricMeta = {
+        maxWeight: { label: 'Max Weight', unit: 'lb' },
+        est1rm: { label: 'Est. 1RM', unit: 'lb' },
+        volume: { label: 'Session Volume', unit: 'lb' },
+        maxReps: { label: 'Max Reps', unit: 'reps' }
+      };
+      const m = metricMeta[state.selectedMetric];
+      const vals = points.map(p => p[state.selectedMetric]);
+      const latest = vals.length ? vals[vals.length - 1] : 0;
+      const diff = vals.length > 1 ? latest - vals[0] : 0;
+      const prWeight = points.length ? Math.max(...points.map(p => p.maxWeight)) : 0;
+      const pr1rm = points.length ? Math.max(...points.map(p => p.est1rm)) : 0;
+      const prVol = points.length ? Math.max(...points.map(p => p.volume)) : 0;
+
+      let wideSvg = `<div style="padding:48px 12px;text-align:center;font-size:13px;color:var(--m3-subtext);">No logs yet for ${ex.name}. Log sets on the Exercises tab to plot progress!</div>`;
+      if (points.length > 0) {
+        const minV = Math.min(...vals);
+        const maxV = Math.max(...vals);
+        const pad = Math.max(5, Math.round((maxV - minV) * 0.25));
+        const lo = Math.max(0, minV - pad);
+        const hi = maxV + pad;
+        const coords = points.map((p, idx) => {
+          const x = points.length === 1 ? 240 : 48 + (idx / (points.length - 1)) * 390;
+          const y = 148 - ((p[state.selectedMetric] - lo) / Math.max(1, hi - lo)) * 116;
+          return { x: Math.round(x), y: Math.round(y), p };
+        });
+        const poly = coords.map(c => `${c.x},${c.y}`).join(' ');
+        const area = coords.length > 1
+          ? `M${coords[0].x},${coords[0].y} ` + coords.slice(1).map(c => `L${c.x},${c.y}`).join(' ') + ` L${coords[coords.length-1].x},150 L${coords[0].x},150 Z`
+          : '';
+        const lastC = coords[coords.length - 1];
+        wideSvg = `
+          <svg viewBox="0 0 470 182" width="100%" height="182">
+            <defs>
+              <linearGradient id="tGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+            <g stroke="rgba(148,163,184,0.18)" stroke-dasharray="3,3" stroke-width="1">
+              <line x1="42" y1="32" x2="452" y2="32" />
+              <line x1="42" y1="90" x2="452" y2="90" />
+              <line x1="42" y1="148" x2="452" y2="148" />
+            </g>
+            <g fill="#94a3b8" font-size="10" font-weight="600">
+              <text x="4" y="35">${hi}</text>
+              <text x="4" y="93">${Math.round((hi+lo)/2)}</text>
+              <text x="4" y="151">${lo}</text>
+            </g>
+            ${area ? `<path d="${area}" fill="url(#tGrad)" />` : ''}
+            ${coords.length > 1 ? `<polyline fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />` : ''}
+            ${coords.map((c, i) => `
+              <circle cx="${c.x}" cy="${c.y}" r="${i===coords.length-1?5.5:4}" fill="${i===coords.length-1?'#6ee7b7':'#10b981'}" stroke="#111318" stroke-width="2" />
+            `).join('')}
+            <rect x="${Math.min(350, Math.max(46, lastC.x - 54))}" y="${Math.max(4, lastC.y - 32)}" width="110" height="22" rx="7" fill="#134e3a" />
+            <text x="${Math.min(405, Math.max(101, lastC.x + 1))}" y="${Math.max(19, lastC.y - 17)}" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="700">${lastC.p.label} · ${latest} ${m.unit}</text>
+            <g fill="#94a3b8" font-size="10" font-weight="600" text-anchor="middle">
+              ${coords.map(c => `<text x="${c.x}" y="172">${c.p.label}</text>`).join('')}
+            </g>
+          </svg>
+        `;
+      }
+
+      right.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div>
+            <div class="section-label" style="margin:0;">${ex.muscle} Progress</div>
+            <h3 style="font-size:20px;font-weight:800;margin-top:2px;">${ex.name}</h3>
+          </div>
+          <div class="chip-row">
+            ${Object.entries(metricMeta).map(([k, v]) => `
+              <span class="chip ${state.selectedMetric===k?'selected':''}" onclick="state.selectedMetric='${k}';renderTablet()">${v.label}</span>
+            `).join('')}
+          </div>
+        </div>
+        <div class="chart-card" style="padding:14px 16px;">
+          <div class="chart-head">
+            <div>
+              <div style="font-size:11px;color:var(--m3-subtext);font-weight:600;">Latest ${m.label}</div>
+              <div class="chart-val">${latest.toLocaleString()} ${m.unit}</div>
+            </div>
+            ${points.length > 1 ? `<span class="delta-pill">${diff >= 0 ? '▲ +' : '▼ '}${diff.toLocaleString()} ${m.unit}</span>` : ''}
+          </div>
+          ${wideSvg}
+        </div>
+        <div class="pr-grid">
+          <div class="pr-box"><div class="k">PR Weight</div><div class="v">${prWeight} lb</div></div>
+          <div class="pr-box"><div class="k">Est. 1RM</div><div class="v">${pr1rm} lb</div></div>
+          <div class="pr-box"><div class="k">Best Volume</div><div class="v">${prVol.toLocaleString()} lb</div></div>
+        </div>
+      `;
+    }
+  }
+</script>
+</body>
+</html>
