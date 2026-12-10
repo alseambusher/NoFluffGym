@@ -90,6 +90,7 @@ fun NoFluffGymRoot(
     val progressRange by viewModel.progressRange.collectAsStateWithLifecycle()
     val timerState by viewModel.timerState.collectAsStateWithLifecycle()
     val syncUiState by viewModel.syncUiState.collectAsStateWithLifecycle()
+    val watchSyncStatus by viewModel.watchSyncStatus.collectAsStateWithLifecycle()
     val syncPeers by viewModel.syncPeers.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
@@ -132,12 +133,14 @@ fun NoFluffGymRoot(
     if (showSyncSheet) {
         NearbySyncSheet(
             syncState = syncUiState,
+            watchSyncStatus = watchSyncStatus,
             peers = syncPeers,
             onStartScan = viewModel::startNearbySync,
             onStopScan = viewModel::stopNearbySync,
             onConnectPeer = viewModel::connectToPeer,
             onAcceptAuth = viewModel::acceptSyncConnection,
             onRejectAuth = viewModel::rejectSyncConnection,
+            onSyncWatch = viewModel::syncWithConnectedWatch,
             onDismiss = { showSyncSheet = false }
         )
     }

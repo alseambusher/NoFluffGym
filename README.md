@@ -20,6 +20,7 @@ GitHub Pages serves the self-contained landing page from `docs/index.html` on th
 - **Progress Graphs** — Pick any exercise to chart **Max Weight**, **Estimated 1RM**, **Session Volume**, or **Max Reps** over time, alongside Personal Records and recent session breakdowns.
 - **Adaptive Phone & Tablet Landscape UI** — Automatically adapts from a bottom `NavigationBar` + sheets on phones to a left `NavigationRail` + two-pane split layouts on landscape tablets and foldables.
 - **Device-to-Device Wi-Fi Sync (Nearby Connections)** — Sync workouts, custom exercises, and edits directly between your phone and tablet over Wi-Fi LAN (with automatic Wi-Fi Direct / Bluetooth fallback) using conflict-free UUID delta merging and 6-digit pairing verification.
+- **Wear OS Companion & Standalone Watch App (`:wear`)** — Start/stop workouts, pick exercises with rotary scrolling, log sets with quick steppers, run a full-circle rest timer with wrist haptic buzz + auto-reopen of your previous exercise, and sync automatically with your phone via the **Wearable Data Layer API**.
 
 ---
 
@@ -44,6 +45,12 @@ GitHub Pages serves the self-contained landing page from `docs/index.html` on th
 **Progress — Exercise list with PR badges & wide progress chart:**
 
 ![Tablet Landscape Progress](docs/mockups/07-tablet-progress.png)
+
+### Wear OS Watch (Round Standalone + Phone Sync)
+
+| Home (Start / Live) | Rotary Exercise Picker | Quick Set Logger | Circular Rest Timer |
+| :---: | :---: | :---: | :---: |
+| ![Wear Home](docs/mockups/08-wear-home.png) | ![Wear Exercises](docs/mockups/09-wear-exercises.png) | ![Wear Log Set](docs/mockups/10-wear-log-set.png) | ![Wear Rest Timer](docs/mockups/11-wear-rest-timer.png) |
 
 ---
 
@@ -103,9 +110,10 @@ app/src/main/java/com/nofluffgym/
 # Run local JVM unit tests (repository, progress math, timer, Nearby sync merge engine)
 ./gradlew testDebugUnitTest
 
-# Build debug APK
-./gradlew assembleDebug
+# Build Phone/Tablet debug APK and Wear OS debug APK
+./gradlew :app:assembleDebug :wear:assembleDebug
 
-# Install on a connected device/emulator
-./gradlew installDebug
+# Install on a connected phone/tablet or Wear OS watch
+./gradlew :app:installDebug
+./gradlew :wear:installDebug
 ```

@@ -6,6 +6,7 @@ import com.nofluffgym.data.local.NoFluffGymDatabase
 import com.nofluffgym.data.preferences.UserPreferencesStore
 import com.nofluffgym.data.repository.GymRepository
 import com.nofluffgym.sync.NearbySyncManager
+import com.nofluffgym.sync.PhoneWearableSyncManager
 import com.nofluffgym.timer.RestTimerManager
 import com.nofluffgym.timer.RestTimerService
 import kotlinx.coroutines.CoroutineScope
@@ -23,6 +24,13 @@ class AppContainer(context: Context) {
         notificationBridge = RestTimerService.createBridge(context)
     )
     val nearbySyncManager: NearbySyncManager = NearbySyncManager(
+        context = context,
+        database = database,
+        repository = repository,
+        preferencesStore = preferencesStore,
+        scope = applicationScope
+    )
+    val phoneWearableSyncManager: PhoneWearableSyncManager = PhoneWearableSyncManager(
         context = context,
         database = database,
         repository = repository,

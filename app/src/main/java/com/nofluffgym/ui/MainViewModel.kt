@@ -47,6 +47,7 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
     private val preferencesStore = container.preferencesStore
     val restTimerManager = container.restTimerManager
     val nearbySyncManager = container.nearbySyncManager
+    val phoneWearableSyncManager = container.phoneWearableSyncManager
 
     private val _selectedTab = MutableStateFlow(AppTab.ACTIVITY)
     val selectedTab: StateFlow<AppTab> = _selectedTab.asStateFlow()
@@ -162,6 +163,7 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
 
     val timerState: StateFlow<RestTimerState> = restTimerManager.state
     val syncUiState: StateFlow<SyncUiState> = nearbySyncManager.uiState
+    val watchSyncStatus: StateFlow<String> = phoneWearableSyncManager.watchStatus
     val syncPeers: StateFlow<List<SyncPeerEntity>> = repository.syncPeersFlow.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
@@ -348,6 +350,7 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
     fun connectToPeer(peer: DiscoveredPeer) = nearbySyncManager.connectToPeer(peer)
     fun acceptSyncConnection() = nearbySyncManager.acceptPendingConnection()
     fun rejectSyncConnection() = nearbySyncManager.rejectPendingConnection()
+    fun syncWithConnectedWatch() = phoneWearableSyncManager.syncWithConnectedWatch()
 
     companion object {
         val MUSCLE_FILTER_OPTIONS: List<String> = listOf("All") + GymAnalytics.MUSCLE_GROUPS

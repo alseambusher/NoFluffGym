@@ -1,0 +1,4 @@
+-keepattributes *Annotation*, InnerClasses
+-dontnote kotlinx.serialization.AnnotationsKt
+-keep,includedescriptorclasses class com.nofluffgym.wear.sync.**$$serializer { *; }
+-keep,includedescriptorclasses class com.nofluffgym.wear.data.**$$serializer { *; }

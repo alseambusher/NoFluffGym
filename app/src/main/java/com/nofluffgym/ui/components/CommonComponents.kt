@@ -30,6 +30,7 @@ import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.Watch
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -497,12 +498,14 @@ fun requiredNearbyPermissions(): Array<String> = buildList {
 @Composable
 fun NearbySyncSheet(
     syncState: SyncUiState,
+    watchSyncStatus: String,
     peers: List<SyncPeerEntity>,
     onStartScan: () -> Unit,
     onStopScan: () -> Unit,
     onConnectPeer: (DiscoveredPeer) -> Unit,
     onAcceptAuth: () -> Unit,
     onRejectAuth: () -> Unit,
+    onSyncWatch: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -651,6 +654,45 @@ fun NearbySyncSheet(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(if (isScanning) "Stop Searching" else "Search & Sync Nearby Devices")
+            }
+
+            HorizontalDivider()
+
+            // Wear OS Watch Sync Row
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = MaterialTheme.colorScheme.surfaceContainer,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        modifier = Modifier.weight(1f),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Icon(
+                            Icons.Rounded.Watch,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Column {
+                            Text("Wear OS Watch", style = MaterialTheme.typography.labelLarge)
+                            Text(
+                                watchSyncStatus,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    FilledTonalButton(onClick = onSyncWatch) {
+                        Text("Sync")
+                    }
+                }
             }
 
             if (peers.isNotEmpty()) {

@@ -20,4 +20,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "NoFluffGym"
-include(":app")
+include(":app", ":wear")
